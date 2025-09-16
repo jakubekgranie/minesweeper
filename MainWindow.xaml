@@ -6,8 +6,20 @@
         xmlns:local="clr-namespace:saper"
         mc:Ignorable="d"
         SizeToContent="WidthAndHeight"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-
-    </Grid>
+        Title="Saper" Height="450" Width="800">
+    <Window.Resources>
+        <ResourceDictionary Source="styles.xaml"/>
+    </Window.Resources>
+    <Window.Background>
+        <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.7,1">
+            <GradientStop Color="Gainsboro" Offset="0.0" />
+            <GradientStop Color="Silver" Offset="0.3" />
+            <GradientStop Color="SlateGray" Offset="0.95" />
+        </LinearGradientBrush>
+    </Window.Background>
+    <StackPanel Orientation="Horizontal">
+        <Border Style="{StaticResource GameGridBorder}">
+            <!-- Automatically generated grid. -->
+        </Border>    
+    </StackPanel>
 </Window>
