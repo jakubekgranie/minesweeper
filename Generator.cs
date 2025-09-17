@@ -9,6 +9,6 @@ namespace saper
 {
     internal class Generator : Core
     {
-        // The game grid generator goes here...
+
     }
 }
