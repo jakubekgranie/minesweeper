@@ -19,4 +19,22 @@
         <Setter Property="Padding" Value="20, 12"/>
         <Setter Property="Margin" Value="40, 0, 0, 0"/>
     </Style>
+    
+    <Style x:Key="GameGridInternalBorder" TargetType="Border">
+        <Setter Property="BorderThickness" Value="3"/>
+        <Setter Property="CornerRadius" Value="4"/>
+        <Setter Property="Padding" Value="2.5"/>
+    </Style>
+    <Style x:Key="GGIBGrass" TargetType="Border" BasedOn="{StaticResource GameGridInternalBorder}">
+        <Setter Property="Background" Value="#317801"/>
+        <Setter Property="BorderBrush" Value="#79431c"/>
+    </Style>
+    
+    <Style x:Key="Tile" TargetType="Image">
+        <Setter Property="Stretch" Value="Fill"/>
+        <Setter Property="RenderOptions.BitmapScalingMode" Value="NearestNeighbor"/>
+        <Setter Property="Width" Value="40"/>
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="Cursor" Value="Hand"/>
+    </Style>
 </ResourceDictionary>

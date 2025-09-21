@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 
 namespace saper
 {
@@ -12,6 +13,7 @@ namespace saper
         /**
          * Core dependencies go here...
          **/
-        static protected readonly ResourceDictionary styles = new() { Source = new Uri("pack://,,,,/saper/styles.xaml") };
+        static protected readonly ResourceDictionary styles = new() { Source = new Uri("pack://application:,,,/styles.xaml") }; // The stylesheet
+        static protected readonly MainWindow UI = Application.Current.MainWindow as MainWindow; // For accessing controls outside of MainWindow
     }
 }

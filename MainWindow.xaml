@@ -21,8 +21,8 @@
     </Window.Background>
     <Viewbox Stretch="None">
         <StackPanel Orientation="Horizontal">
-            <Border Style="{StaticResource GameGridBorder}" Name="GameGridBorder" Width="250" Height="250">
-                <!-- Automatically generated grid. -->
+            <Border Style="{StaticResource GameGridBorder}" Width="270" Height="270">
+                <Border Style="{StaticResource GameGridInternalBorder}" Name="GameGridInternalBorder"/>
             </Border>
             <Border Style="{StaticResource ScoreboardBorder}">
                 <StackPanel Orientation="Vertical">

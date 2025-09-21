@@ -19,8 +19,7 @@ namespace saper
         public MainWindow()
         {
             InitializeComponent();
-            Grid gameGrid = new();
-            
+            GameGridInternalBorder.Child = Generator.GenerateMap();
         }
     }
 }
