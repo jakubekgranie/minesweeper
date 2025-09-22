@@ -16,10 +16,22 @@ namespace saper
     /// </summary>
     public partial class MainWindow : Window
     {
+        private bool loaded = false;
+        private Generator Gen;
         public MainWindow()
         {
             InitializeComponent();
-            GameGridInternalBorder.Child = Generator.GenerateMap();
+        }
+        private void LoadGrid(object sender, RoutedEventArgs e)
+        {
+            Gen = new();
+            GameGridInternalBorder.Child = Gen.GenerateMap();
+            loaded = true;
+        }
+        private void AdjustGrid(object sender, RoutedEventArgs e)
+        {
+            if(loaded && !Gen.AreDimensionsIdentical())
+                GameGridInternalBorder.Child = Gen.GenerateMap();
         }
     }
 }

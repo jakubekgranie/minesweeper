@@ -7,6 +7,9 @@
         mc:Ignorable="d"
         SizeToContent="WidthAndHeight"
         Title="Saper"
+        Loaded="LoadGrid"
+        SizeChanged="AdjustGrid"
+        Name="GameWindow"
         MinWidth="800"
         MinHeight="450">
     <Window.Resources>
@@ -19,11 +22,12 @@
             <GradientStop Color="SlateGray" Offset="0.95" />
         </LinearGradientBrush>
     </Window.Background>
-    <Viewbox Stretch="None">
+    <Viewbox Style="{StaticResource UI}">
         <StackPanel Orientation="Horizontal">
-            <Border Style="{StaticResource GameGridBorder}" Width="270" Height="270">
+            <Grid Style="{StaticResource GameGridContainer}">
+                <Image Style="{StaticResource PixelatedImage}" Name="GameGridBackground"/>
                 <Border Style="{StaticResource GameGridInternalBorder}" Name="GameGridInternalBorder"/>
-            </Border>
+            </Grid>
             <Border Style="{StaticResource ScoreboardBorder}">
                 <StackPanel Orientation="Vertical">
                 </StackPanel>

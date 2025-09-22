@@ -3,21 +3,18 @@
     <Style x:Key="GameGrid" TargetType="Grid">
         
     </Style>
-    <Style x:Key="GreyBorder" TargetType="Border">
+    <Style x:Key="GameGridContainer" TargetType="Grid">
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+    </Style>
+
+    <Style x:Key="ScoreboardBorder" TargetType="Border">
         <Setter Property="BorderThickness" Value="5"/>
+        <Setter Property="Padding" Value="20, 12"/>
+        <Setter Property="Margin" Value="40, 0, 0, 0"/>
         <Setter Property="CornerRadius" Value="7"/>
         <Setter Property="Background" Value="Gainsboro"/>
         <Setter Property="BorderBrush" Value="DimGray"/>
-    </Style>
-    <Style x:Key="GameGridBorder" TargetType="Border" BasedOn="{StaticResource GreyBorder}">
-        <Setter Property="VerticalAlignment" Value="Center"/>
-        <Setter Property="HorizontalAlignment" Value="Center"/>
-        <Setter Property="Padding" Value="12"/>
-    </Style>
-
-    <Style x:Key="ScoreboardBorder" TargetType="Border" BasedOn="{StaticResource GreyBorder}">
-        <Setter Property="Padding" Value="20, 12"/>
-        <Setter Property="Margin" Value="40, 0, 0, 0"/>
     </Style>
     
     <Style x:Key="GameGridInternalBorder" TargetType="Border">
@@ -29,12 +26,16 @@
         <Setter Property="Background" Value="#317801"/>
         <Setter Property="BorderBrush" Value="#79431c"/>
     </Style>
-    
-    <Style x:Key="Tile" TargetType="Image">
+
+    <Style x:Key="PixelatedImage" TargetType="Image">
         <Setter Property="Stretch" Value="Fill"/>
         <Setter Property="RenderOptions.BitmapScalingMode" Value="NearestNeighbor"/>
-        <Setter Property="Width" Value="40"/>
-        <Setter Property="Height" Value="40"/>
+    </Style>
+    <Style x:Key="Tile" TargetType="Image" BasedOn="{StaticResource PixelatedImage}">
         <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style x:Key="UI" TargetType="Viewbox">
+        <Setter Property="Stretch" Value="Uniform"/>
+        <Setter Property="Margin" Value="55, 40"/>
     </Style>
 </ResourceDictionary>

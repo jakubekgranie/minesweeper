@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Media.Imaging;
+using System.Diagnostics;
 
 namespace saper
 {
@@ -17,24 +18,39 @@ namespace saper
         static readonly private int[] biomeTileCount = [
             7,
         ];
-        static public Grid GenerateMap()
+        private int[] pastDimensions = [];
+        static private int[] GetDimensions()
+        {
+            return [(int)Math.Ceiling((UI.GameWindow.ActualWidth - 45) / 70), (int)Math.Ceiling((UI.GameWindow.ActualHeight - 30) / 70)]; // rows and cols
+        }
+        public bool AreDimensionsIdentical()
+        {
+            return pastDimensions == GetDimensions();
+        }
+
+        public Generator()
+        {
+            GetDimensions();
+        }
+        public Grid GenerateMap()
         {
             Grid gameGrid = new() {
                 Name = "GameGrid"
             };
 
             // Setting up the grid
-            int[] dimensions = [(int)Math.Ceiling(800 * 0.00625), (int)Math.Ceiling(450 * 0.0111111111111)]; // rows and cols
+            int[] dimensions = GetDimensions();
             for (int i = 0; i < dimensions[0]; i++)
-                gameGrid.RowDefinitions.Add(new());
+                gameGrid.RowDefinitions.Add(new() { Height = new(1, GridUnitType.Star) });
             for (int i = 0; i < dimensions[1]; i++)
-                gameGrid.ColumnDefinitions.Add(new());
+                gameGrid.ColumnDefinitions.Add(new() { Width = new(1, GridUnitType.Star) });
 
             // Filling the grid
             Random rnd = new();
             int biome = rnd.Next(biomes.Length);
             UI.GameGridInternalBorder.Style = styles[$"GGIB{biomes[biome]}"] as Style;
             int[,] tileIndexes = new int[dimensions[0] + 2, dimensions[1] + 2];
+
             for(int i = 1; i < dimensions[0] + 2; i++)
                 for (int j = 1; j < dimensions[1] + 2; j++)
                     tileIndexes[i, j] = -1;
@@ -60,6 +76,11 @@ namespace saper
                     Grid.SetRow(tile, j - 1);
                     gameGrid.Children.Add(tile);
                 }
+
+            //Setting the background
+            UI.GameGridBackground.Source = new BitmapImage(new Uri($"pack://application:,,,/tiles/{biomes[biome]}TileBackground.png"));
+            UI.GameGridInternalBorder.Margin = new(Math.Min(7 * dimensions[0], 7 * dimensions[1]));
+            pastDimensions = dimensions;
             return gameGrid;
         }
     }
