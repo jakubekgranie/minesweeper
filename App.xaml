@@ -4,6 +4,6 @@
              xmlns:local="clr-namespace:saper"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-         
+        <FontFamily x:Key="Alagard">pack://application:,,,/fonts/#Alagard</FontFamily>
     </Application.Resources>
 </Application>

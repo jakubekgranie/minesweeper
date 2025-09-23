@@ -9,6 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="fonts\alagard.ttf" />
     <None Remove="tiles\1.jpg" />
     <None Remove="tiles\2.jpg" />
     <None Remove="tiles\3.jpg" />
@@ -25,6 +26,13 @@
     <None Remove="tiles\grassTile4.jpg" />
     <None Remove="tiles\grassTile5.jpg" />
     <None Remove="tiles\GrassTileBackground.png" />
+    <None Remove="tiles\logo.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="fonts\alagard.ttf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
   </ItemGroup>
 
   <ItemGroup>
@@ -80,6 +88,9 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="tiles\GrassTileBackground.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="tiles\logo.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
   </ItemGroup>

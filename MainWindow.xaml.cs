@@ -21,10 +21,10 @@ namespace saper
         public MainWindow()
         {
             InitializeComponent();
+            Gen = new();
         }
         private void LoadGrid(object sender, RoutedEventArgs e)
         {
-            Gen = new();
             GameGridInternalBorder.Child = Gen.GenerateMap();
             loaded = true;
         }
