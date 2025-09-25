@@ -28,7 +28,10 @@ namespace saper
         }
         private void GenerateTileData(object s, EventArgs e)
         {
-            tileData = Gen.GenerateTileDataCore((Control)s, tileMap);
+            GameWindow.SizeChanged -= AdjustGrid;
+            foreach (Image tile in tileMap)
+                tile.MouseLeftButtonUp -= GenerateTileData;
+            tileData = Gen.GenerateTileDataCore((Image)s, tileMap);
             Game = new(tileMap, tileData, Gen.GetBombs(), Gen.GetClickCoords());
         }
         private void GetTileMap(Image[,] tileMap)
@@ -37,7 +40,7 @@ namespace saper
                 return;
             
             this.tileMap = tileMap;
-            foreach (var tile in this.tileMap)
+            foreach (Image tile in this.tileMap)
                 tile.MouseLeftButtonUp += GenerateTileData;
         }
         private void LoadGrid(object sender, RoutedEventArgs e)

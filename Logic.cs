@@ -19,11 +19,13 @@ namespace saper
 
         private void UncoverCore(int[] coords)
         {
+            coords[0]++;
+            coords[1]++;
 
         }
         public void Uncover(object s, EventArgs? e = null)
         {
-            UncoverCore(((Control)s).Tag as int[]);
+            UncoverCore(((TileData)((Image)s).Tag).Coordinates);
         }
         public Logic(Image[,] tileMap, int[,] tileData, int[][] bombs, int[] clickCoords)
         {
@@ -36,7 +38,9 @@ namespace saper
                             continue;
                         tileData[i, j]++;
                     }
+
             isClicked = new bool[tileMap.GetLength(0) - 2, tileMap.GetLength(1) - 2]; // given the padding is not considered
+
         }
     }
 }

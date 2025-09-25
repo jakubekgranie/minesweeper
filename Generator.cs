@@ -62,7 +62,7 @@ namespace saper
         {
             return clickCoords;
         }
-        public int[,] GenerateTileDataCore(Control sender, Image[,] tileMap)
+        public int[,] GenerateTileDataCore(Image sender, Image[,] tileMap)
         {
             int[] dimensions = [tileMap.GetLength(0), tileMap.GetLength(1)];
             tileValues = new int[dimensions[0] + 2, dimensions[1] + 2]; // 2s as padding
@@ -74,7 +74,7 @@ namespace saper
                     tileValues[i, j] = -1;
             */
 
-            clickCoords = sender.Tag as int[];
+            clickCoords = ((TileData)sender.Tag).Coordinates;
             emptyTiles = (int)Math.Round((double)Math.Max(rnd.Next((int)(tileMap.Length * 0.1 - 9)), 0));
             int bombTiles = (int)Math.Round(0.2);
 
@@ -94,7 +94,7 @@ namespace saper
             bombs = new int[bombTiles][];
             for(int bombAmount = 0; bombAmount < bombTiles; bombAmount++)
             {
-                int[] coords = [0, 0];
+                int[] coords;
                 do
                 {
                     coords = [rnd.Next(dimensions[0] + 1), rnd.Next(dimensions[1] + 1)];
