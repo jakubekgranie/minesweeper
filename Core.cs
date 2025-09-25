@@ -8,7 +8,7 @@ using System.Windows.Controls;
 
 namespace saper
 {
-    internal class Core
+    internal abstract class Core
     {
         /**
          * Core dependencies go here...

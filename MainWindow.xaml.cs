@@ -16,22 +16,39 @@ namespace saper
     /// </summary>
     public partial class MainWindow : Window
     {
+        // locks!
         private bool loaded = false;
-        private Generator Gen;
+        private readonly Generator Gen = new();
+        private Image[,] tileMap = { };
+        private int[,] tileData = { };
+        private Logic Game = new();
         public MainWindow()
         {
             InitializeComponent();
-            Gen = new();
+        }
+        private void GenerateTileData(object s, EventArgs e)
+        {
+            tileData = Gen.GenerateTileDataCore((Control)s, tileMap);
+            Game = new(tileMap, tileData, Gen.GetBombs(), Gen.GetClickCoords());
+        }
+        private void GetTileMap(Image[,] tileMap)
+        {
+            if (tileMap.Length == 0)
+                return;
+            
+            this.tileMap = tileMap;
+            foreach (var tile in this.tileMap)
+                tile.MouseLeftButtonUp += GenerateTileData;
         }
         private void LoadGrid(object sender, RoutedEventArgs e)
         {
-            GameGridInternalBorder.Child = Gen.GenerateMap();
+            GetTileMap(Gen.GenerateMap());
             loaded = true;
         }
         private void AdjustGrid(object sender, RoutedEventArgs e)
         {
             if(loaded && !Gen.AreDimensionsIdentical())
-                GameGridInternalBorder.Child = Gen.GenerateMap();
+                GetTileMap(Gen.GenerateMap());
         }
     }
 }
