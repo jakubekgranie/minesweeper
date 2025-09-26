@@ -6,9 +6,12 @@ using System.Threading.Tasks;
 
 namespace saper
 {
-    internal readonly struct TileData(int[] Coordinates)
+    internal struct TileData(int[] Coordinates, int Skin)
     {
         public readonly int[] Coordinates = Coordinates;
-        public readonly int TileValue { get; }
+        public int Skin = Skin,
+                   Value = -1;
+        public bool Flagged = false;
     }
+
 }

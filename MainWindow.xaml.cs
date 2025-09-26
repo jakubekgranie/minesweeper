@@ -21,7 +21,6 @@ namespace saper
         private readonly Generator Gen = new();
         private Image[,] tileMap = { };
         private int[,] tileData = { };
-        private Logic Game = new();
         public MainWindow()
         {
             InitializeComponent();
@@ -32,7 +31,7 @@ namespace saper
             foreach (Image tile in tileMap)
                 tile.MouseLeftButtonUp -= GenerateTileData;
             tileData = Gen.GenerateTileDataCore((Image)s, tileMap);
-            Game = new(tileMap, tileData, Gen.GetBombs(), Gen.GetClickCoords());
+            _ = new Logic(tileMap, tileData, Gen.GetBombs(), Gen.GetClickCoords());
         }
         private void GetTileMap(Image[,] tileMap)
         {

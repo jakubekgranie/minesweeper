@@ -20,12 +20,25 @@
     <None Remove="tiles\8.jpg" />
     <None Remove="tiles\9.jpg" />
     <None Remove="tiles\flag.jpg" />
+    <None Remove="tiles\GrassBombTile.jpg" />
+    <None Remove="tiles\GrassFlag.jpg" />
+    <None Remove="tiles\GrassSafeTile.jpg" />
+    <None Remove="tiles\GrassTile0.jpg" />
     <None Remove="tiles\grassTile1.jpg" />
     <None Remove="tiles\grassTile2.jpg" />
     <None Remove="tiles\grassTile3.jpg" />
     <None Remove="tiles\grassTile4.jpg" />
     <None Remove="tiles\grassTile5.jpg" />
     <None Remove="tiles\GrassTileBackground.png" />
+    <None Remove="tiles\GrassUnsafeTile1.jpg" />
+    <None Remove="tiles\GrassUnsafeTile2.jpg" />
+    <None Remove="tiles\GrassUnsafeTile3.jpg" />
+    <None Remove="tiles\GrassUnsafeTile4.jpg" />
+    <None Remove="tiles\GrassUnsafeTile5.jpg" />
+    <None Remove="tiles\GrassUnsafeTile6.jpg" />
+    <None Remove="tiles\GrassUnsafeTile7.jpg" />
+    <None Remove="tiles\GrassUnsafeTile8.jpg" />
+    <None Remove="tiles\GrassUnsafeTile9.jpg" />
     <None Remove="tiles\logo.jpg" />
   </ItemGroup>
 
@@ -33,39 +46,18 @@
     <Resource Include="fonts\alagard.ttf">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="tiles\GrassBombTile.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="tiles\GrassFlag.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="tiles\GrassSafeTile.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="tiles\1.jpg">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="tiles\2.jpg">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="tiles\3.jpg">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="tiles\4.jpg">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="tiles\5.jpg">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="tiles\6.jpg">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="tiles\7.jpg">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="tiles\8.jpg">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="tiles\9.jpg">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="tiles\Flag.jpg">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
     <Resource Include="tiles\GrassTile6.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
@@ -90,7 +82,34 @@
     <Resource Include="tiles\GrassTileBackground.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="tiles\logo.jpg">
+    <Resource Include="tiles\GrassUnsafeTile1.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="tiles\GrassUnsafeTile2.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="tiles\GrassUnsafeTile3.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="tiles\GrassUnsafeTile4.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="tiles\GrassUnsafeTile5.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="tiles\GrassUnsafeTile6.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="tiles\GrassUnsafeTile7.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="tiles\GrassUnsafeTile8.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="tiles\GrassUnsafeTile9.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="logo.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
   </ItemGroup>

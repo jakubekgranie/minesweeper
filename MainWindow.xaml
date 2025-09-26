@@ -30,7 +30,7 @@
             </Grid>
             <Border Style="{StaticResource ScoreboardBorder}">
                 <StackPanel Orientation="Vertical">
-                    <Image Source="/tiles/logo.jpg" Style="{StaticResource Logo}"/>
+                    <Image Source="logo.jpg" Style="{StaticResource Logo}"/>
                 </StackPanel>
             </Border>
         </StackPanel>
