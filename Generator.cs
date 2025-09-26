@@ -46,6 +46,14 @@ namespace saper
             return pastDimensions == GetDimensions();
         }
 
+        static private bool UncoveredTileCheck(int[,] Values, int[] coords)
+        {
+            for (int i = coords[0] - 1; i < coords[0] + 2; i++)
+                for (int j = coords[1] - 1; j < coords[1] + 2; j++)
+                    if (Values[coords[0], coords[1]] == 10)
+                        return true;
+            return false;
+        }
         private void RecursiveEmptySpaces(int[] coords, double chance)
         {
             Trace.WriteLine("0");
@@ -82,7 +90,7 @@ namespace saper
             */
 
             clickCoords = ((TileData)sender.Tag).Coordinates;
-            emptyTiles = (int)Math.Round((double)Math.Max(rnd.Next((int)(tileMap.Length * 0.15 - 9)), 0));
+            emptyTiles = (int)Math.Round((double)Math.Max(rnd.Next((int)(tileMap.Length * 0.075 - 9)), 0)); // base chance halved because of new bomb rules
             int bombTiles = (int)Math.Round(tileMap.Length * 0.2);
             
             // designate empty spaces; 10 is a discovered empty space
@@ -106,8 +114,9 @@ namespace saper
                 {
                     coords = [rnd.Next(dimensions[0]) + 1, rnd.Next(dimensions[1]) + 1];
                 } while(
-                    Values[coords[0], coords[1]] == 10 || // is an empty discovered tile
-                    Values[coords[0], coords[1]] == -9    // is a bomb
+                    UncoveredTileCheck(Values, coords) || // has been marked for uncovering @ Logic.cs
+                    Values[coords[0], coords[1]] == 10 ||  // is an empty discovered tile
+                    Values[coords[0], coords[1]] == -9     // is a bomb
                 );
                 Values[coords[0], coords[1]] = -9;
                 bombs[bombAmount] = coords;
