@@ -27,11 +27,13 @@ namespace saper
             if (!tileData.Flagged)
             {
                 tile.MouseLeftButtonUp += Uncover;
+                tile.Style = styles["Tile"] as Style;
                 uri = $"pack://application:,,,/tiles/{biomes[biome]}Tile{tileData.Skin}.jpg";
             }
             else
             {
                 tile.MouseLeftButtonUp -= Uncover;
+                tile.Style = styles["PixelatedImage"] as Style;
                 uri = $"pack://application:,,,/tiles/{biomes[biome]}Flag.jpg";
             }
             tile.Source = new BitmapImage(new Uri(uri));
@@ -40,19 +42,34 @@ namespace saper
         {
             Image tile = tileMap[coords[0], coords[1]];
             TileData tileData = (TileData)tile.Tag;
-            if (tileData.Value == 10 || tileData.Flagged) // uncovered
+            if (tileData.Value == 10 || tileData.Flagged) // uncovered or flagged
                 return;
 
+            tile.Style = styles["PixelatedImage"] as Style;
             tile.MouseRightButtonUp -= Flag; // prevent reflagging
-            if (tileData.Value < 9 && tileData.Value > -1) // non-bomb
+            if (tileData.Value < 9 && tileData.Value > 0) // number tile
             { 
-                tile.Source = new BitmapImage(new Uri($"pack://application:,,,/tiles/{biomes[biome]}{(tileData.Value == 0 ? $"SafeTile" : $"UnsafeTile{tileData.Value}")}.jpg"));
+                tile.Source = new BitmapImage(new Uri($"pack://application:,,,/tiles/{biomes[biome]}UnsafeTile{tileData.Value}.jpg"));
                 tileData.Value += 9;
                 tile.Tag = tileData;
             }
-            else if(tileData.Value < -1) // bomb
+            else if(tileData.Value == 0) // empty tile
             {
-                tile.Source = new BitmapImage(new Uri($"pack://application:,,,/tiles/{biomes[biome]}BombTile.jpg"));
+                tile.Source = new BitmapImage(new Uri($"pack://application:,,,/tiles/{biomes[biome]}SafeTile.jpg"));
+                tileData.Value += 9;
+                tile.Tag = tileData;
+                for (int i = coords[0] - 1; i < coords[0] + 2; i++)
+                    for (int j = coords[1] - 1; j < coords[1] + 2; j++) {
+                        if (i > -1 &&
+                            i < tileMap.GetLength(0) &&
+                            j > -1 &&
+                            j < tileMap.GetLength(1)) // do not recheck the caller; an optimization
+                            UncoverCore([i, j]);
+                    }
+            }
+            else if (tileData.Value < 0) // bomb
+            {
+                tile.Source = new BitmapImage(new Uri($"pack://application:,,,/tiles/{biomes[biome]}BombTile.jpg")); // placeholder
             }
         }
         public void Uncover(object s, EventArgs? e = null)

@@ -16,18 +16,18 @@ namespace saper
         
         private int[][] bombs = []; // for efficient proximity generation in Logic.cs
         private int[,] Values = { }; // for recursive emptiness generation;
-        private int[] pastDimensions = [], // for halting regeneration if the grid is of the same size after window resizing
-                      clickCoords = []; // critical for revealing all the empty fields with the first click in Logic.cs' grid init preparations
+        private int[] clickCoords = []; // critical for revealing all the empty fields with the first click in Logic.cs' grid init preparations
         static readonly private int[] biomeTileCount = [ // for generating random tile skins
             7,
         ];
-        private int emptyTiles = 0, // for recursive emptiness generation
+        private int pastDimensions, // for halting regeneration if the grid is of the same size after window resizing
+                    emptyTiles = 0, // for recursive emptiness generation
                     biome = 0;
         private readonly Random rnd = new(); // random number generation
 
-        static private int[] GetDimensions()
+        static private int GetDimensions()
         {
-            return [(int)Math.Ceiling((UI.GameWindow.ActualWidth - 45) / 70), (int)Math.Ceiling((UI.GameWindow.ActualHeight - 30) / 70)]; // rows and cols
+            return Math.Min((int)Math.Ceiling((UI.GameWindow.ActualWidth - 45) / 70), (int)Math.Ceiling((UI.GameWindow.ActualHeight - 30) / 70)); // rows and cols
         }
         public int[][] GetBombs()
         {
@@ -50,7 +50,7 @@ namespace saper
         {
             for (int i = coords[0] - 1; i < coords[0] + 2; i++)
                 for (int j = coords[1] - 1; j < coords[1] + 2; j++)
-                    if (Values[coords[0], coords[1]] == 10)
+                    if (Values[i, j] == 10)
                         return true;
             return false;
         }
@@ -90,7 +90,13 @@ namespace saper
             */
 
             clickCoords = ((TileData)sender.Tag).Coordinates;
-            emptyTiles = (int)Math.Round((double)Math.Max(rnd.Next((int)(tileMap.Length * 0.075 - 9)), 0)); // base chance halved because of new bomb rules
+
+            int maxEmptyTiles = (int)(tileMap.Length * 0.075 - 9); // for estabilishing whether randomising would be possible (must be a *non-negative* real number)
+            if (maxEmptyTiles < 0)
+                emptyTiles = 0;
+            else
+                emptyTiles = (int)Math.Round((double)rnd.Next(maxEmptyTiles)); // base amount halved because of new bomb rules
+
             int bombTiles = (int)Math.Round(tileMap.Length * 0.2);
             
             // designate empty spaces; 10 is a discovered empty space
@@ -137,21 +143,21 @@ namespace saper
             };
 
             // Setting up the grid
-            int[] dimensions = GetDimensions();
-            for (int i = 0; i < dimensions[0]; i++)
+            int dimensions = GetDimensions();
+            for (int i = 0; i < dimensions; i++)
                 gameGrid.RowDefinitions.Add(new() { Height = new(1, GridUnitType.Star) });
-            for (int i = 0; i < dimensions[1]; i++)
+            for (int i = 0; i < dimensions; i++)
                 gameGrid.ColumnDefinitions.Add(new() { Width = new(1, GridUnitType.Star) });
 
             // Filling the grid
             Random rnd = new();
             biome = rnd.Next(biomes.Length);
             UI.GameGridInternalBorder.Style = styles[$"GGIB{biomes[biome]}"] as Style;
-            int[,] tileSkins = new int[dimensions[0] + 2, dimensions[1] + 2];
+            int[,] tileSkins = new int[dimensions + 2, dimensions + 2];
 
-            Image[,] imageGrid = new Image[dimensions[0], dimensions[1]];
-            for (int i = 1; i < dimensions[0] + 1; i++)
-                for (int j = 1; j < dimensions[1] + 1; j++)
+            Image[,] imageGrid = new Image[dimensions, dimensions];
+            for (int i = 1; i < dimensions + 1; i++)
+                for (int j = 1; j < dimensions + 1; j++)
                 {
                     int tileId;
                     do
@@ -178,7 +184,7 @@ namespace saper
 
             //Setting the background
             UI.GameGridBackground.Source = new BitmapImage(new Uri($"pack://application:,,,/tiles/{biomes[biome]}TileBackground.png"));
-            UI.GameGridInternalBorder.Margin = new(Math.Min(7 * dimensions[0], 7 * dimensions[1]));
+            UI.GameGridInternalBorder.Margin = new(Math.Min(7 * dimensions, 7 * dimensions));
             UI.GameGridInternalBorder.Child = gameGrid;
             pastDimensions = dimensions;
             return imageGrid;

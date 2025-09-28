@@ -13,5 +13,4 @@ namespace saper
                    Value = -1;
         public bool Flagged = false;
     }
-
 }
