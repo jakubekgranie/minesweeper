@@ -12,7 +12,7 @@ namespace saper
 {
     class Logic : Core
     {
-        private readonly Image[,] tileMap;
+        private readonly TileData[,] tileMap;
         private readonly int biome = 0;
 
         public void Flag(object s, EventArgs e)
@@ -76,8 +76,9 @@ namespace saper
         {
             UncoverCore(((TileData)((Image)s).Tag).Coordinates);
         }
-        public Logic(Image[,] tileMap, int[,] tileData, int[][] bombs, int[] clickCoords)
+        public Logic(TileData[,] tileMap, int[,] tileData, Generator Gen)
         {
+            int[][] bombs = Gen.GetBombs();
             // assign numbers to tileData based on bomb proximity
             for (int i = 0; i < bombs.Length; i++)
                 for (int j = bombs[i][0] - 1; j < bombs[i][0] + 2; j++)
@@ -97,7 +98,7 @@ namespace saper
                     tileMap[i, j].Tag = final;
                 }
             this.tileMap = tileMap;
-            UncoverCore(clickCoords);
+            UncoverCore(Gen.GetClickCoords());
 
             // Start normal ops
             foreach (Image tile in tileMap)
