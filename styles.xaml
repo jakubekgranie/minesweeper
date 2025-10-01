@@ -29,11 +29,13 @@
 
     <Style x:Key="PixelatedImage" TargetType="Image">
         <Setter Property="Stretch" Value="Fill"/>
-        <Setter Property="Width" Value="40"/>
-        <Setter Property="Height" Value="40"/>
         <Setter Property="RenderOptions.BitmapScalingMode" Value="NearestNeighbor"/>
     </Style>
-    <Style x:Key="Tile" TargetType="Image" BasedOn="{StaticResource PixelatedImage}">
+    <Style x:Key="UnclickableTile" TargetType="Image" BasedOn="{StaticResource PixelatedImage}">
+        <Setter Property="Width" Value="40"/>
+        <Setter Property="Height" Value="40"/>
+    </Style>
+    <Style x:Key="Tile" TargetType="Image" BasedOn="{StaticResource UnclickableTile}">
         <Setter Property="Cursor" Value="Hand"/>
     </Style>
     <Style x:Key="Logo" TargetType="Image" BasedOn="{StaticResource PixelatedImage}">

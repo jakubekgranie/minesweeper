@@ -35,7 +35,7 @@ namespace saper
             else
             {
                 coreTile.MouseLeftButtonUp -= Uncover;
-                coreTile.Style = styles["PixelatedImage"] as Style;
+                coreTile.Style = styles["UnclickableTile"] as Style;
                 uri = $"pack://application:,,,/tiles/{biomes[biome]}Flag.jpg";
             }
             coreTile.Source = new BitmapImage(new Uri(uri));
@@ -58,11 +58,12 @@ namespace saper
                 return;
 
             Image coreTile = tile.GetCoreTile(), animatedTile = tile.GetAnimatedTile();
-            coreTile.Style = styles["PixelatedImage"] as Style;
+            coreTile.Style = styles["UnclickableTile"] as Style;
             coreTile.MouseRightButtonUp -= Flag; // prevent reflagging
             string UncoverAnimationSource = "pack://application:,,,/tiles/DustCloud.gif"; // since a bomb has a different animation
 
-            Panel.SetZIndex(animatedTile, 2);
+            if(Panel.GetZIndex(animatedTile) == 0) // some bugfix
+                Panel.SetZIndex(animatedTile, 2);
             if (tileValue < 9 && tileValue > 0) // number tile
             {
                 coreTile.Source = new BitmapImage(new Uri($"pack://application:,,,/tiles/{biomes[biome]}UnsafeTile{tileValue}.jpg"));
