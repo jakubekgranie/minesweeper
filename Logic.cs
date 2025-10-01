@@ -54,7 +54,7 @@ namespace saper
             Tile tile = tileMap[coords[0], coords[1]];
             int tileValue = tile.GetValue();
 
-            if (tileValue == 10 || tile.IsFlagged()) // uncovered or flagged
+            if (tileValue  >= 9 || tile.IsFlagged()) // uncovered or flagged
                 return;
 
             Image coreTile = tile.GetCoreTile(), animatedTile = tile.GetAnimatedTile();
@@ -62,8 +62,7 @@ namespace saper
             coreTile.MouseRightButtonUp -= Flag; // prevent reflagging
             string UncoverAnimationSource = "pack://application:,,,/tiles/DustCloud.gif"; // since a bomb has a different animation
 
-            if(Panel.GetZIndex(animatedTile) == 0) // some bugfix
-                Panel.SetZIndex(animatedTile, 2);
+            Panel.SetZIndex(animatedTile, 2);
             if (tileValue < 9 && tileValue > 0) // number tile
             {
                 coreTile.Source = new BitmapImage(new Uri($"pack://application:,,,/tiles/{biomes[biome]}UnsafeTile{tileValue}.jpg"));
