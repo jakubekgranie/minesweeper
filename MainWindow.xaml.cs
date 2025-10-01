@@ -19,28 +19,28 @@ namespace saper
         // locks!
         private bool loaded = false;
         private readonly Generator Gen = new();
-        private Image[,] tileMap = { };
-        private int[,] tileData = { };
+        private Tile[,] tileMap = { };
+        private int[,] Tile = { };
         public MainWindow()
         {
             InitializeComponent();
         }
-        private void GenerateTileData(object s, EventArgs e)
+        private void GenerateTile(object s, EventArgs e)
         {
             GameWindow.SizeChanged -= AdjustGrid;
-            foreach (Image tile in tileMap)
-                tile.MouseLeftButtonUp -= GenerateTileData;
-            tileData = Gen.GenerateTileDataCore((Image)s, tileMap);
-            _ = new Logic(tileMap, tileData, Gen.GetBombs(), Gen.GetClickCoords());
+            foreach (Tile tile in tileMap)
+                tile.GetCoreTile().MouseLeftButtonUp -= GenerateTile;
+            Tile = Gen.GenerateTileCore((Image)s, tileMap);
+            _ = new Logic(tileMap, Tile, Gen);
         }
-        private void GetTileMap(Image[,] tileMap)
+        private void GetTileMap(Tile[,] tileMap)
         {
             if (tileMap.Length == 0)
                 return;
             
             this.tileMap = tileMap;
-            foreach (Image tile in this.tileMap)
-                tile.MouseLeftButtonUp += GenerateTileData;
+            foreach (Tile tile in this.tileMap)
+                tile.GetCoreTile().MouseLeftButtonUp += GenerateTile;
         }
         private void LoadGrid(object sender, RoutedEventArgs e)
         {

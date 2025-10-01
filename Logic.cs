@@ -12,52 +12,52 @@ namespace saper
 {
     class Logic : Core
     {
-        private readonly Image[,] tileMap;
+        private readonly Tile[,] tileMap;
         private readonly int biome = 0;
 
         public void Flag(object s, EventArgs e)
         {
-            Image tile = (Image)s;
-            TileData tileData = (TileData)tile.Tag;
+            Image coreTile = (Image)s;
+            int[] coords = (int[])coreTile.Tag;
+            Tile tile = tileMap[coords[0], coords[1]];
             string uri;
 
-            tileData.Flagged = !tileData.Flagged; // done early because of events being retoggled
-            tile.Tag = tileData;
+            tile.ToggleFlag(); // done early because of events being retoggled
             
-            if (!tileData.Flagged)
+            if (!tile.IsFlagged())
             {
-                tile.MouseLeftButtonUp += Uncover;
-                tile.Style = styles["Tile"] as Style;
-                uri = $"pack://application:,,,/tiles/{biomes[biome]}Tile{tileData.Skin}.jpg";
+                coreTile.MouseLeftButtonUp += Uncover;
+                coreTile.Style = styles["Tile"] as Style;
+                uri = $"pack://application:,,,/tiles/{biomes[biome]}Tile{tile.GetSkin()}.jpg";
             }
             else
             {
-                tile.MouseLeftButtonUp -= Uncover;
-                tile.Style = styles["PixelatedImage"] as Style;
+                coreTile.MouseLeftButtonUp -= Uncover;
+                coreTile.Style = styles["PixelatedImage"] as Style;
                 uri = $"pack://application:,,,/tiles/{biomes[biome]}Flag.jpg";
             }
-            tile.Source = new BitmapImage(new Uri(uri));
+            coreTile.Source = new BitmapImage(new Uri(uri));
         }
         private void UncoverCore(int[] coords)
         {
-            Image tile = tileMap[coords[0], coords[1]];
-            TileData tileData = (TileData)tile.Tag;
-            if (tileData.Value == 10 || tileData.Flagged) // uncovered or flagged
+            Tile tile = tileMap[coords[0], coords[1]];
+            int tileValue = tile.GetValue();
+
+            if (tileValue == 10 || tile.IsFlagged()) // uncovered or flagged
                 return;
 
-            tile.Style = styles["PixelatedImage"] as Style;
-            tile.MouseRightButtonUp -= Flag; // prevent reflagging
-            if (tileData.Value < 9 && tileData.Value > 0) // number tile
-            { 
-                tile.Source = new BitmapImage(new Uri($"pack://application:,,,/tiles/{biomes[biome]}UnsafeTile{tileData.Value}.jpg"));
-                tileData.Value += 9;
-                tile.Tag = tileData;
-            }
-            else if(tileData.Value == 0) // empty tile
+            Image coreTile = tile.GetCoreTile();
+            coreTile.Style = styles["PixelatedImage"] as Style;
+            coreTile.MouseRightButtonUp -= Flag; // prevent reflagging
+            if (tileValue < 9 && tileValue > 0) // number tile
             {
-                tile.Source = new BitmapImage(new Uri($"pack://application:,,,/tiles/{biomes[biome]}SafeTile.jpg"));
-                tileData.Value += 9;
-                tile.Tag = tileData;
+                coreTile.Source = new BitmapImage(new Uri($"pack://application:,,,/tiles/{biomes[biome]}UnsafeTile{tileValue}.jpg"));
+                tile.SetValue(tileValue + 9);
+            }
+            else if(tileValue == 0) // empty tile
+            {
+                coreTile.Source = new BitmapImage(new Uri($"pack://application:,,,/tiles/{biomes[biome]}SafeTile.jpg"));
+                tile.SetValue(tileValue + 9);
                 for (int i = coords[0] - 1; i < coords[0] + 2; i++)
                     for (int j = coords[1] - 1; j < coords[1] + 2; j++) {
                         if (i > -1 &&
@@ -67,43 +67,42 @@ namespace saper
                             UncoverCore([i, j]);
                     }
             }
-            else if (tileData.Value < 0) // bomb
+            else if (tileValue < 0) // bomb
             {
-                tile.Source = new BitmapImage(new Uri($"pack://application:,,,/tiles/{biomes[biome]}BombTile.jpg")); // placeholder
+                coreTile.Source = new BitmapImage(new Uri($"pack://application:,,,/tiles/{biomes[biome]}BombTile.jpg")); // placeholder
             }
         }
         public void Uncover(object s, EventArgs? e = null)
         {
-            UncoverCore(((TileData)((Image)s).Tag).Coordinates);
+            UncoverCore((int[])((Image)s).Tag);
         }
-        public Logic(Image[,] tileMap, int[,] tileData, int[][] bombs, int[] clickCoords)
+        public Logic(Tile[,] tileMap, int[,] Tile, Generator Gen)
         {
-            // assign numbers to tileData based on bomb proximity
+            int[][] bombs = Gen.GetBombs();
+            // assign numbers to Tile based on bomb proximity
             for (int i = 0; i < bombs.Length; i++)
                 for (int j = bombs[i][0] - 1; j < bombs[i][0] + 2; j++)
                     for (int k = bombs[i][1] - 1; k < bombs[i][1] + 2; k++)
                     {
                         if (j == bombs[i][0] && k == bombs[i][1])
                             continue;
-                        tileData[j, k]++;
+                        Tile[j, k]++;
                     }
 
             // complete the struct by providing the numdata
             for(int i = 0; i < tileMap.GetLength(0); i++)
                 for(int j = 0; j < tileMap.GetLength(1); j++)
-                {
-                    TileData final = (TileData)tileMap[i, j].Tag;
-                    final.Value = tileData[i + 1, j + 1];
-                    tileMap[i, j].Tag = final;
-                }
+                    tileMap[i, j].SetValue(Tile[i + 1, j + 1]);
+
             this.tileMap = tileMap;
-            UncoverCore(clickCoords);
+            UncoverCore(Gen.GetClickCoords());
 
             // Start normal ops
-            foreach (Image tile in tileMap)
+            foreach (Tile tile in tileMap)
             {
-                tile.MouseLeftButtonUp += Uncover;
-                tile.MouseRightButtonUp += Flag;
+                Image coreTile = tile.GetCoreTile();
+                coreTile.MouseLeftButtonUp += Uncover;
+                coreTile.MouseRightButtonUp += Flag;
             }
         }
     }

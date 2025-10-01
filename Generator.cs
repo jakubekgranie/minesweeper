@@ -1,13 +1,14 @@
 ﻿using System;
-using System.Windows;
-using System.Windows.Controls;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows.Media.Imaging;
-using System.Diagnostics;
+using System.Windows;
+using System.Windows.Automation.Text;
+using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
 namespace saper
 {
@@ -37,10 +38,6 @@ namespace saper
         {
             return clickCoords;
         }
-        public int GetBiome()
-        {
-            return biome;
-        }
         public bool AreDimensionsIdentical()
         {
             return pastDimensions == GetDimensions();
@@ -54,10 +51,10 @@ namespace saper
                         return true;
             return false;
         }
-        private void RecursiveEmptySpaces(int[] coords, double chance)
+        private void RecursiveEmptySpaces(int[] coords, double chance, bool forced = false)
         {
             Trace.WriteLine("0");
-            if (emptyTiles > 0)
+            if (emptyTiles > 0 || forced) // forced being the 8 surrounding tiles
             {
                 if (coords[0] != 0 &&
                     coords[0] != Values.GetLength(0) - 1 &&
@@ -77,7 +74,7 @@ namespace saper
                     RecursiveEmptySpaces(nextCoords[i], chance - 0.07);
             }
         }
-        public int[,] GenerateTileDataCore(Image sender, Image[,] tileMap)
+        public int[,] GenerateTileCore(Image sender, Tile[,] tileMap)
         {
             int[] dimensions = [tileMap.GetLength(0), tileMap.GetLength(1)];
             Values = new int[dimensions[0] + 2, dimensions[1] + 2]; // 2s as padding
@@ -89,7 +86,7 @@ namespace saper
                     Values[i, j] = -1;
             */
 
-            clickCoords = ((TileData)sender.Tag).Coordinates;
+            clickCoords = (int[])sender.Tag;
 
             int maxEmptyTiles = (int)(tileMap.Length * 0.075 - 9); // for estabilishing whether randomising would be possible (must be a *non-negative* real number)
             if (maxEmptyTiles < 0)
@@ -103,13 +100,21 @@ namespace saper
             for (int i = clickCoords[0]; i < clickCoords[0] + 2; i++)
                 for (int j = clickCoords[1]; j < clickCoords[1] + 2; j++)
                     Values[i, j] = 10;
+
+            List<int[]> recursionCandidates = []; // this is added so all sides have an equal chance of starting the recursion
             for (int i = clickCoords[0]; i < clickCoords[0] + 2; i++)
                 for (int j = clickCoords[1]; j < clickCoords[1] + 2; j++)
                 {
                     if (i == clickCoords[0] + 1 && j == clickCoords[1] + 1)
                         continue;
-                    RecursiveEmptySpaces([i, j], 1);
+                    recursionCandidates.Add([i, j]);
                 }
+            for (int i = 0; i < recursionCandidates.Count; i++)
+            {
+                int currentCandidate = rnd.Next(recursionCandidates.Count);
+                RecursiveEmptySpaces(recursionCandidates[currentCandidate], 1, true);
+                recursionCandidates.RemoveAt(currentCandidate);
+            }
             
             // place bombs
             bombs = new int[bombTiles][];
@@ -135,7 +140,7 @@ namespace saper
                         Values[i, j] = 0;
             return Values;
         }
-        public Image[,] GenerateMap()
+        public Tile[,] GenerateMap()
         {
             Grid gameGrid = new()
             {
@@ -155,7 +160,7 @@ namespace saper
             UI.GameGridInternalBorder.Style = styles[$"GGIB{biomes[biome]}"] as Style;
             int[,] tileSkins = new int[dimensions + 2, dimensions + 2];
 
-            Image[,] imageGrid = new Image[dimensions, dimensions];
+            Tile[,] tileGrid = new Tile[dimensions, dimensions];
             for (int i = 1; i < dimensions + 1; i++)
                 for (int j = 1; j < dimensions + 1; j++)
                 {
@@ -170,16 +175,28 @@ namespace saper
                         tileSkins[i, j + 1] == tileId
                     );
                     tileSkins[i, j] = tileId;
-                    Image tile = new()
+                    int[] coordinates = { i - 1, j - 1 };
+
+                    Grid imageContainer = new();
+                    Image coreTile = new()
                     {
                         Source = new BitmapImage(new Uri($"pack://application:,,,/tiles/{biomes[biome]}Tile{tileId}.jpg")),
                         Style = styles["Tile"] as Style,
-                        Tag = new TileData([i - 1, j - 1], tileId), // no substraction
+                        Tag = coordinates, // tileMap coordinates
+                    },
+                    animationTile = new()
+                    {
+                        Style = styles["Tile"] as Style,
                     };
-                    Grid.SetColumn(tile, i - 1);
-                    Grid.SetRow(tile, j - 1);
-                    gameGrid.Children.Add(tile);
-                    imageGrid[i - 1, j - 1] = tile;
+                    Panel.SetZIndex(coreTile, 1);
+                    Panel.SetZIndex(animationTile, 0);
+                    imageContainer.Children.Add( coreTile );
+                    imageContainer.Children.Add( animationTile );
+
+                    Grid.SetColumn(imageContainer, i - 1);
+                    Grid.SetRow(imageContainer, j - 1);
+                    gameGrid.Children.Add(imageContainer);
+                    tileGrid[i - 1, j - 1] = new(coreTile, animationTile, coordinates, tileId);
                 }
 
             //Setting the background
@@ -187,7 +204,7 @@ namespace saper
             UI.GameGridInternalBorder.Margin = new(Math.Min(7 * dimensions, 7 * dimensions));
             UI.GameGridInternalBorder.Child = gameGrid;
             pastDimensions = dimensions;
-            return imageGrid;
+            return tileGrid;
         }
     }
 }
