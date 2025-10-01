@@ -74,7 +74,7 @@ namespace saper
                     RecursiveEmptySpaces(nextCoords[i], chance - 0.07);
             }
         }
-        public int[,] GenerateTileDataCore(Image sender, TileData[,] tileMap)
+        public int[,] GenerateTileCore(Image sender, Tile[,] tileMap)
         {
             int[] dimensions = [tileMap.GetLength(0), tileMap.GetLength(1)];
             Values = new int[dimensions[0] + 2, dimensions[1] + 2]; // 2s as padding
@@ -140,7 +140,7 @@ namespace saper
                         Values[i, j] = 0;
             return Values;
         }
-        public TileData[,] GenerateMap()
+        public Tile[,] GenerateMap()
         {
             Grid gameGrid = new()
             {
@@ -160,7 +160,7 @@ namespace saper
             UI.GameGridInternalBorder.Style = styles[$"GGIB{biomes[biome]}"] as Style;
             int[,] tileSkins = new int[dimensions + 2, dimensions + 2];
 
-            TileData[,] tileGrid = new TileData[dimensions, dimensions];
+            Tile[,] tileGrid = new Tile[dimensions, dimensions];
             for (int i = 1; i < dimensions + 1; i++)
                 for (int j = 1; j < dimensions + 1; j++)
                 {

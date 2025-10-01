@@ -10,7 +10,7 @@ using System.Windows.Media.Imaging;
 
 namespace saper
 {
-    internal class TileData(Image coreTile, Image animationTile, int[] coordinates, int skin) : Core
+    internal class Tile(Image coreTile, Image animationTile, int[] coordinates, int skin) : Core
     {
         private readonly int[] coordinates = coordinates;
         private int skin = skin,
