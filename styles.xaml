@@ -29,6 +29,8 @@
 
     <Style x:Key="PixelatedImage" TargetType="Image">
         <Setter Property="Stretch" Value="Fill"/>
+        <Setter Property="Width" Value="40"/>
+        <Setter Property="Height" Value="40"/>
         <Setter Property="RenderOptions.BitmapScalingMode" Value="NearestNeighbor"/>
     </Style>
     <Style x:Key="Tile" TargetType="Image" BasedOn="{StaticResource PixelatedImage}">

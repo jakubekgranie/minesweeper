@@ -9,6 +9,7 @@ using System.Windows.Automation.Text;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using WpfAnimatedGif;
 
 namespace saper
 {
@@ -175,7 +176,7 @@ namespace saper
                         tileSkins[i, j + 1] == tileId
                     );
                     tileSkins[i, j] = tileId;
-                    int[] coordinates = { i - 1, j - 1 };
+                    int[] coordinates = [i - 1, j - 1];
 
                     Grid imageContainer = new();
                     Image coreTile = new()
@@ -188,6 +189,8 @@ namespace saper
                     {
                         Style = styles["Tile"] as Style,
                     };
+                    ImageBehavior.AddAnimationCompletedHandler(animationTile, (s, e) => Panel.SetZIndex(animationTile, 0)); // remove from view when animation is over
+
                     Panel.SetZIndex(coreTile, 1);
                     Panel.SetZIndex(animationTile, 0);
                     imageContainer.Children.Add( coreTile );

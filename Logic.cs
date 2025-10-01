@@ -6,7 +6,9 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
+using WpfAnimatedGif;
 
 namespace saper
 {
@@ -38,6 +40,15 @@ namespace saper
             }
             coreTile.Source = new BitmapImage(new Uri(uri));
         }
+        private static void SetGifSource(Image animatedTile, string uri)
+        {
+            BitmapImage bmap = new();
+            bmap.BeginInit();
+            bmap.UriSource = new Uri(uri);
+            bmap.EndInit();
+            ImageBehavior.SetRepeatBehavior(animatedTile, new(1));
+            ImageBehavior.SetAnimatedSource(animatedTile, bmap);
+        }
         private void UncoverCore(int[] coords)
         {
             Tile tile = tileMap[coords[0], coords[1]];
@@ -46,17 +57,23 @@ namespace saper
             if (tileValue == 10 || tile.IsFlagged()) // uncovered or flagged
                 return;
 
-            Image coreTile = tile.GetCoreTile();
+            Image coreTile = tile.GetCoreTile(), animatedTile = tile.GetAnimatedTile();
             coreTile.Style = styles["PixelatedImage"] as Style;
             coreTile.MouseRightButtonUp -= Flag; // prevent reflagging
+            string UncoverAnimationSource = "pack://application:,,,/tiles/DustCloud.gif"; // since a bomb has a different animation
+
+            Panel.SetZIndex(animatedTile, 2);
             if (tileValue < 9 && tileValue > 0) // number tile
             {
                 coreTile.Source = new BitmapImage(new Uri($"pack://application:,,,/tiles/{biomes[biome]}UnsafeTile{tileValue}.jpg"));
+                SetGifSource(animatedTile, UncoverAnimationSource);
                 tile.SetValue(tileValue + 9);
             }
             else if(tileValue == 0) // empty tile
             {
                 coreTile.Source = new BitmapImage(new Uri($"pack://application:,,,/tiles/{biomes[biome]}SafeTile.jpg"));
+                SetGifSource(animatedTile, UncoverAnimationSource);
+
                 tile.SetValue(tileValue + 9);
                 for (int i = coords[0] - 1; i < coords[0] + 2; i++)
                     for (int j = coords[1] - 1; j < coords[1] + 2; j++) {
@@ -68,9 +85,7 @@ namespace saper
                     }
             }
             else if (tileValue < 0) // bomb
-            {
                 coreTile.Source = new BitmapImage(new Uri($"pack://application:,,,/tiles/{biomes[biome]}BombTile.jpg")); // placeholder
-            }
         }
         public void Uncover(object s, EventArgs? e = null)
         {

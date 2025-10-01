@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:saper"
+        xmlns:gif="http://wpfanimatedgif.codeplex.com"
         mc:Ignorable="d"
         SizeToContent="WidthAndHeight"
         Title="Saper"
@@ -16,11 +17,7 @@
         <ResourceDictionary Source="styles.xaml"/>
     </Window.Resources>
     <Window.Background>
-        <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.7,1">
-            <GradientStop Color="Gainsboro" Offset="0.0" />
-            <GradientStop Color="Silver" Offset="0.3" />
-            <GradientStop Color="SlateGray" Offset="0.95" />
-        </LinearGradientBrush>
+        <ImageBrush ImageSource="/tiles/BlueprintBackground.jpg" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
     </Window.Background>
     <Viewbox Style="{StaticResource UI}">
         <StackPanel Orientation="Horizontal">
