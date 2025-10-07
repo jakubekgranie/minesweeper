@@ -28,26 +28,29 @@ namespace saper
             
             if (!tile.IsFlagged())
             {
+                ImageBehavior.SetAnimatedSource(coreTile, null);
                 coreTile.MouseLeftButtonUp += Uncover;
                 coreTile.Style = styles["Tile"] as Style;
                 uri = $"pack://application:,,,/tiles/{biomes[biome]}Tile{tile.GetSkin()}.jpg";
             }
             else
             {
+                SetGifSource(coreTile, "/tiles/FlagAnimation.gif", -1);
                 coreTile.MouseLeftButtonUp -= Uncover;
                 coreTile.Style = styles["UnclickableTile"] as Style;
                 uri = $"pack://application:,,,/tiles/{biomes[biome]}Flag.jpg";
             }
             coreTile.Source = new BitmapImage(new Uri(uri));
         }
-        private static void SetGifSource(Image animatedTile, string uri)
+        private static void SetGifSource(Image animatedTile, string uri, int repeat = 1)
         {
             BitmapImage bmap = new();
             bmap.BeginInit();
-            bmap.UriSource = new Uri(uri);
+            bmap.UriSource = new Uri($"pack://application:,,,{uri}");
             bmap.EndInit();
-            ImageBehavior.SetRepeatBehavior(animatedTile, new(1));
+            ImageBehavior.SetRepeatBehavior(animatedTile, repeat == -1 ? RepeatBehavior.Forever : new(repeat));
             ImageBehavior.SetAnimatedSource(animatedTile, bmap);
+            Panel.SetZIndex(animatedTile, 2);
         }
         private void UncoverCore(int[] coords)
         {
@@ -60,9 +63,8 @@ namespace saper
             Image coreTile = tile.GetCoreTile(), animatedTile = tile.GetAnimatedTile();
             coreTile.Style = styles["UnclickableTile"] as Style;
             coreTile.MouseRightButtonUp -= Flag; // prevent reflagging
-            string UncoverAnimationSource = "pack://application:,,,/tiles/DustCloud.gif"; // since a bomb has a different animation
+            string UncoverAnimationSource = "/tiles/DustCloud.gif"; // since a bomb has a different animation
 
-            Panel.SetZIndex(animatedTile, 2);
             if (tileValue < 9 && tileValue > 0) // number tile
             {
                 coreTile.Source = new BitmapImage(new Uri($"pack://application:,,,/tiles/{biomes[biome]}UnsafeTile{tileValue}.jpg"));

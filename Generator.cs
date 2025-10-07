@@ -187,7 +187,7 @@ namespace saper
                     },
                     animationTile = new()
                     {
-                        Style = styles["Tile"] as Style,
+                        Style = styles["UnclickableTile"] as Style,
                     };
                     ImageBehavior.AddAnimationCompletedHandler(animationTile, (s, e) => Panel.SetZIndex(animationTile, 0)); // remove from view when animation is over
 

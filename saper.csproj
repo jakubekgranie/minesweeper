@@ -23,6 +23,7 @@
     <None Remove="tiles\BlueprintBackground.jpg" />
     <None Remove="tiles\DustCloud.gif" />
     <None Remove="tiles\flag.jpg" />
+    <None Remove="tiles\FlagAnimation.gif" />
     <None Remove="tiles\GrassBombTile.jpg" />
     <None Remove="tiles\GrassFlag.jpg" />
     <None Remove="tiles\GrassSafeTile.jpg" />
@@ -61,6 +62,9 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="tiles\DustCloud.gif">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="tiles\FlagAnimation.gif">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="tiles\GrassBombTile.jpg">
