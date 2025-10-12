@@ -18,5 +18,6 @@ namespace saper
         static protected readonly string[] biomes = [
             "Grass",
         ];
+        static protected string TileGraphicsPath = "pack://application:,,,/tiles/";
     }
 }

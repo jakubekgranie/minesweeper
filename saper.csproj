@@ -44,6 +44,7 @@
     <None Remove="tiles\GrassUnsafeTile8.jpg" />
     <None Remove="tiles\GrassUnsafeTile9.jpg" />
     <None Remove="tiles\logo.jpg" />
+    <None Remove="tiles\MineAnimation.gif" />
   </ItemGroup>
 
   <ItemGroup>
@@ -131,6 +132,9 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="logo.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="tiles\MineAnimation.gif">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
   </ItemGroup>

@@ -181,7 +181,7 @@ namespace saper
                     Grid imageContainer = new();
                     Image coreTile = new()
                     {
-                        Source = new BitmapImage(new Uri($"pack://application:,,,/tiles/{biomes[biome]}Tile{tileId}.jpg")),
+                        Source = new BitmapImage(new Uri($"{TileGraphicsPath}{biomes[biome]}Tile{tileId}.jpg")),
                         Style = styles["Tile"] as Style,
                         Tag = coordinates, // tileMap coordinates
                     },
@@ -203,7 +203,7 @@ namespace saper
                 }
 
             //Setting the background
-            UI.GameGridBackground.Source = new BitmapImage(new Uri($"pack://application:,,,/tiles/{biomes[biome]}TileBackground.png"));
+            UI.GameGridBackground.Source = new BitmapImage(new Uri($"{TileGraphicsPath}{biomes[biome]}TileBackground.png"));
             UI.GameGridInternalBorder.Margin = new(Math.Min(7 * dimensions, 7 * dimensions));
             UI.GameGridInternalBorder.Child = gameGrid;
             pastDimensions = dimensions;

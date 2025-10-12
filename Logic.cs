@@ -31,14 +31,14 @@ namespace saper
                 ImageBehavior.SetAnimatedSource(coreTile, null);
                 coreTile.MouseLeftButtonUp += Uncover;
                 coreTile.Style = styles["Tile"] as Style;
-                uri = $"pack://application:,,,/tiles/{biomes[biome]}Tile{tile.GetSkin()}.jpg";
+                uri = $"{TileGraphicsPath}{biomes[biome]}Tile{tile.GetSkin()}.jpg";
             }
             else
             {
-                SetGifSource(coreTile, "/tiles/FlagAnimation.gif", -1);
+                SetGifSource(coreTile, "FlagAnimation.gif", -1);
                 coreTile.MouseLeftButtonUp -= Uncover;
                 coreTile.Style = styles["UnclickableTile"] as Style;
-                uri = $"pack://application:,,,/tiles/{biomes[biome]}Flag.jpg";
+                uri = $"{TileGraphicsPath}{biomes[biome]}Flag.jpg";
             }
             coreTile.Source = new BitmapImage(new Uri(uri));
         }
@@ -46,7 +46,7 @@ namespace saper
         {
             BitmapImage bmap = new();
             bmap.BeginInit();
-            bmap.UriSource = new Uri($"pack://application:,,,{uri}");
+            bmap.UriSource = new Uri($"{TileGraphicsPath}{uri}");
             bmap.EndInit();
             ImageBehavior.SetRepeatBehavior(animatedTile, repeat == -1 ? RepeatBehavior.Forever : new(repeat));
             ImageBehavior.SetAnimatedSource(animatedTile, bmap);
@@ -57,37 +57,42 @@ namespace saper
             Tile tile = tileMap[coords[0], coords[1]];
             int tileValue = tile.GetValue();
 
-            if (tileValue  >= 9 || tile.IsFlagged()) // uncovered or flagged
+            if (tile.IsFlagged()) // uncovered or flagged
                 return;
 
             Image coreTile = tile.GetCoreTile(), animatedTile = tile.GetAnimatedTile();
-            coreTile.Style = styles["UnclickableTile"] as Style;
             coreTile.MouseRightButtonUp -= Flag; // prevent reflagging
-            string UncoverAnimationSource = "/tiles/DustCloud.gif"; // since a bomb has a different animation
+            coreTile.MouseLeftButtonUp -= Uncover; // disable further uncovering
+            coreTile.Style = styles["UnclickableTile"] as Style;
+            string UncoverAnimationSource = "DustCloud.gif"; // since a bomb has a different animation
 
             if (tileValue < 9 && tileValue > 0) // number tile
             {
-                coreTile.Source = new BitmapImage(new Uri($"pack://application:,,,/tiles/{biomes[biome]}UnsafeTile{tileValue}.jpg"));
+                coreTile.Source = new BitmapImage(new Uri($"{TileGraphicsPath}{biomes[biome]}UnsafeTile{tileValue}.jpg"));
                 SetGifSource(animatedTile, UncoverAnimationSource);
                 tile.SetValue(tileValue + 9);
             }
-            else if(tileValue == 0) // empty tile
+            else if (tileValue == 0) // empty tile
             {
-                coreTile.Source = new BitmapImage(new Uri($"pack://application:,,,/tiles/{biomes[biome]}SafeTile.jpg"));
+                coreTile.Source = new BitmapImage(new Uri($"{TileGraphicsPath}{biomes[biome]}SafeTile.jpg"));
                 SetGifSource(animatedTile, UncoverAnimationSource);
 
                 tile.SetValue(tileValue + 9);
                 for (int i = coords[0] - 1; i < coords[0] + 2; i++)
-                    for (int j = coords[1] - 1; j < coords[1] + 2; j++) {
+                    for (int j = coords[1] - 1; j < coords[1] + 2; j++)
+                    {
                         if (i > -1 &&
                             i < tileMap.GetLength(0) &&
                             j > -1 &&
-                            j < tileMap.GetLength(1)) // do not recheck the caller; an optimization
+                            j < tileMap.GetLength(1) &&
+                            new int[]{ i, j } != coords) // do not recheck the caller; an optimization
                             UncoverCore([i, j]);
                     }
             }
-            else if (tileValue < 0) // bomb
-                coreTile.Source = new BitmapImage(new Uri($"pack://application:,,,/tiles/{biomes[biome]}BombTile.jpg")); // placeholder
+            else if (tileValue < 0)
+            {
+                SetGifSource(coreTile, "MineAnimation.gif");
+            }
         }
         public void Uncover(object s, EventArgs? e = null)
         {
