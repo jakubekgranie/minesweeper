@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using WpfAnimatedGif;
@@ -16,6 +17,7 @@ namespace saper
     {
         private readonly Tile[,] tileMap;
         private readonly int biome = 0;
+        private bool bombLock = false;
 
         public void Flag(object s, EventArgs e)
         {
@@ -54,6 +56,9 @@ namespace saper
         }
         private void UncoverCore(int[] coords)
         {
+            if (bombLock)
+                return;
+
             Tile tile = tileMap[coords[0], coords[1]];
             int tileValue = tile.GetValue();
 
@@ -72,7 +77,7 @@ namespace saper
                 SetGifSource(animatedTile, UncoverAnimationSource);
                 tile.SetValue(tileValue + 9);
             }
-            else if (tileValue == 0) // empty tile
+            else if (tileValue == 0) // an empty tile
             {
                 coreTile.Source = new BitmapImage(new Uri($"{TileGraphicsPath}{biomes[biome]}SafeTile.jpg"));
                 SetGifSource(animatedTile, UncoverAnimationSource);
@@ -89,10 +94,26 @@ namespace saper
                             UncoverCore([i, j]);
                     }
             }
-            else if (tileValue < 0)
+            else if (tileValue < 0) // a bomb
             {
+                bombLock = true;
                 SetGifSource(coreTile, "MineAnimation.gif");
+                ImageBehavior.AddAnimationCompletedHandler(coreTile, (s, e) => {
+                    MessageBox.Show("Przegrałeś!", "OK", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    Application.Current.Shutdown();
+                });
             }
+
+            // check if the player has won
+            for (int i = 0; i < tileMap.GetLength(0); i++)
+                for (int j = 0; j < tileMap.GetLength(1); j++)
+                {
+                    int currentTileValue = tileMap[i, j].GetValue();
+                    if (currentTileValue < 9 && currentTileValue > -1) // is not uncovered and is not a bomb
+                        return;
+                }
+            MessageBox.Show("Wygrałeś!", "OK", MessageBoxButton.OK, MessageBoxImage.Asterisk);
+            Application.Current.Shutdown();
         }
         public void Uncover(object s, EventArgs? e = null)
         {
