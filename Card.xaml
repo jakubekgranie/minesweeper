@@ -1,0 +1,24 @@
+﻿<Window x:Class="saper.Card"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:saper"
+        mc:Ignorable="d"
+        Title="Hello!"
+        SizeToContent="WidthAndHeight"
+        ResizeMode="NoResize">
+    <Window.Resources>
+        <ResourceDictionary Source="/styles.xaml"/>
+    </Window.Resources>
+    <Viewbox Stretch="Uniform" Width="600">
+        <StackPanel Width="600">
+            <Image Source="/tiles/card.png" Style="{StaticResource PixelatedImage}"/>
+            <StackPanel Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="40">
+                <TextBlock Style="{StaticResource EasyMode}" Name="easy">* Joe</TextBlock>
+                <TextBlock Style="{StaticResource MediumMode}" Name="medium">* Rufus</TextBlock>
+                <TextBlock Style="{StaticResource HardMode}" Name="hard">* Gandalf</TextBlock>
+            </StackPanel>
+        </StackPanel>
+    </Viewbox>
+</Window>

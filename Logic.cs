@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Timers;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -17,7 +18,11 @@ namespace saper
     {
         private readonly Tile[,] tileMap;
         private readonly int biome = 0;
+        private int points = 0,
+            flags = 0;
         private bool bombLock = false;
+        private readonly System.Timers.Timer time = new();
+        private readonly int[] timeData = [0, 0, 0];
 
         public void Flag(object s, EventArgs e)
         {
@@ -34,6 +39,7 @@ namespace saper
                 coreTile.MouseLeftButtonUp += Uncover;
                 coreTile.Style = styles["Tile"] as Style;
                 uri = $"{TileGraphicsPath}{biomes[biome]}Tile{tile.GetSkin()}.jpg";
+                flags--;
             }
             else
             {
@@ -41,7 +47,9 @@ namespace saper
                 coreTile.MouseLeftButtonUp -= Uncover;
                 coreTile.Style = styles["UnclickableTile"] as Style;
                 uri = $"{TileGraphicsPath}{biomes[biome]}Flag.jpg";
+                flags++;
             }
+            UI.flags.Text = flags.ToString();
             coreTile.Source = new BitmapImage(new Uri(uri));
         }
         private static void SetGifSource(Image animatedTile, string uri, int repeat = 1)
@@ -76,6 +84,8 @@ namespace saper
                 coreTile.Source = new BitmapImage(new Uri($"{TileGraphicsPath}{biomes[biome]}UnsafeTile{tileValue}.jpg"));
                 SetGifSource(animatedTile, UncoverAnimationSource);
                 tile.SetValue(tileValue + 9);
+                points += 10;
+                UI.points.Text = points.ToString();
             }
             else if (tileValue == 0) // an empty tile
             {
@@ -93,13 +103,25 @@ namespace saper
                             new int[]{ i, j } != coords) // do not recheck the caller; an optimization
                             UncoverCore([i, j]);
                     }
+                points += 10;
+                UI.points.Text = points.ToString();
             }
             else if (tileValue < 0) // a bomb
             {
                 bombLock = true;
+                points -= tileMap.GetLength(0) * tileMap.GetLength(0) * 25;
+                time.Stop();
+                Image gnome = UI.gnome;
+
+                UI.points.Text = points.ToString();
                 SetGifSource(coreTile, "MineAnimation.gif");
-                ImageBehavior.AddAnimationCompletedHandler(coreTile, (s, e) => {
-                    MessageBox.Show("Przegrałeś!", "OK", MessageBoxButton.OK, MessageBoxImage.Warning);
+                SetGifSource(gnome, "GnomeNuke.gif");
+                ImageBehavior.AddAnimationCompletedHandler(coreTile, (s, e) =>
+                {
+                    Loss lossWindow = new(points, UI.elapsed.Text);
+                    lossWindow.ShowDialog();
+                    if (lossWindow.retry)
+                        Process.Start(Environment.ProcessPath);
                     Application.Current.Shutdown();
                 });
             }
@@ -118,6 +140,20 @@ namespace saper
         public void Uncover(object s, EventArgs? e = null)
         {
             UncoverCore((int[])((Image)s).Tag);
+        }
+        private void ChangeTime(object? s, EventArgs? e)
+        {
+            if (++timeData[2] == 60)
+            {
+                timeData[2] = 0;
+                timeData[1]++;
+                if (timeData[1] == 60)
+                {
+                    timeData[1] = 0;
+                    timeData[0]++;
+                }
+            }
+            Application.Current.Dispatcher.Invoke(() => UI.elapsed.Text = $"{timeData[0].ToString().PadLeft(2, '0')}:{timeData[1].ToString().PadLeft(2, '0')}:{timeData[2].ToString().PadLeft(2, '0')}");
         }
         public Logic(Tile[,] tileMap, int[,] Tile, Generator Gen)
         {
@@ -147,6 +183,10 @@ namespace saper
                 coreTile.MouseLeftButtonUp += Uncover;
                 coreTile.MouseRightButtonUp += Flag;
             }
+
+            time.Interval = 1000;
+            time.Elapsed += ChangeTime;
+            time.Start();
         }
     }
 }

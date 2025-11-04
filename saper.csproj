@@ -20,10 +20,16 @@
     <None Remove="tiles\7.jpg" />
     <None Remove="tiles\8.jpg" />
     <None Remove="tiles\9.jpg" />
+    <None Remove="tiles\aseprite\exit.png" />
+    <None Remove="tiles\aseprite\retry.png" />
     <None Remove="tiles\BlueprintBackground.jpg" />
+    <None Remove="tiles\Button.png" />
+    <None Remove="tiles\card.png" />
     <None Remove="tiles\DustCloud.gif" />
     <None Remove="tiles\flag.jpg" />
     <None Remove="tiles\FlagAnimation.gif" />
+    <None Remove="tiles\GnomeDefault.gif" />
+    <None Remove="tiles\GnomeNuke.gif" />
     <None Remove="tiles\GrassBombTile.jpg" />
     <None Remove="tiles\GrassFlag.jpg" />
     <None Remove="tiles\GrassSafeTile.jpg" />
@@ -43,8 +49,10 @@
     <None Remove="tiles\GrassUnsafeTile7.jpg" />
     <None Remove="tiles\GrassUnsafeTile8.jpg" />
     <None Remove="tiles\GrassUnsafeTile9.jpg" />
+    <None Remove="tiles\load.png" />
     <None Remove="tiles\logo.jpg" />
     <None Remove="tiles\MineAnimation.gif" />
+    <None Remove="tiles\save.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -59,13 +67,31 @@
     <Resource Include="fonts\alagard.ttf">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="tiles\card.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="tiles\exit.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="tiles\retry.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="tiles\BlueprintBackground.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="tiles\Button.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="tiles\DustCloud.gif">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="tiles\FlagAnimation.gif">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="tiles\GnomeDefault.gif">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="tiles\GnomeNuke.gif">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="tiles\GrassBombTile.jpg">
@@ -134,7 +160,13 @@
     <Resource Include="logo.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="tiles\load.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="tiles\MineAnimation.gif">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="tiles\save.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
   </ItemGroup>

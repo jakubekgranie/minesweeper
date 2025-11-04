@@ -15,6 +15,7 @@
         <Setter Property="CornerRadius" Value="7"/>
         <Setter Property="Background" Value="#c7ced1"/>
         <Setter Property="BorderBrush" Value="DimGray"/>
+        <Setter Property="Height" Value="Auto"/>
     </Style>
     
     <Style x:Key="GameGridInternalBorder" TargetType="Border">
@@ -42,8 +43,80 @@
         <Setter Property="Stretch" Value="Uniform"/>
         <Setter Property="Width" Value="250"/>
     </Style>
-    <Style x:Key="UI" TargetType="Viewbox">
+    <Style x:Key="root" TargetType="Viewbox">
         <Setter Property="Stretch" Value="Uniform"/>
+    </Style>
+    <Style x:Key="UI" TargetType="StackPanel">
         <Setter Property="Margin" Value="55, 40"/>
+    </Style>
+    
+    <Style x:Key="AppText" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Alagard}"/>
+        <Setter Property="TextAlignment" Value="Center"/>
+        <Setter Property="Foreground" Value="#2f2f2f"/>
+    </Style>
+    <Style x:Key="AppTitle" TargetType="TextBlock" BasedOn="{StaticResource AppText}">
+        <Setter Property="FontSize" Value="32"/>
+        <Setter Property="Margin" Value="0, 0, 0, 13"/>
+    </Style>
+    <Style x:Key="MainText" TargetType="TextBlock" BasedOn="{StaticResource AppText}">
+        <Setter Property="FontSize" Value="27"/>
+        <Setter Property="Margin" Value="0, 7, 0, 0"/>
+    </Style>
+    <Style x:Key="AuxiliaryText" TargetType="TextBlock" BasedOn="{StaticResource AppText}">
+        <Setter Property="FontSize" Value="18"/>
+    </Style>
+    <Style x:Key="TextData" TargetType="StackPanel">
+        <Setter Property="Margin" Value="0, 15"/>
+        <Setter Property="DockPanel.Dock" Value="Top"/>
+    </Style>
+    <Style x:Key="SaveButtons" TargetType="Image" BasedOn="{StaticResource PixelatedImage}">
+        <Setter Property="Width" Value="156"/>
+        <Setter Property="Height" Value="36"/>
+    </Style>
+    <Style x:Key="SaveButtonMarginated" TargetType="Image" BasedOn="{StaticResource SaveButtons}">
+        <Setter Property="Margin" Value="0, 0, 0, 8"/>
+        <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+
+    <Style x:Key="ProfileBorder" TargetType="Border">
+        <Setter Property="Margin" Value="0, 20, 0, 0"/>
+        <Setter Property="BorderThickness" Value="4"/>
+        <Setter Property="BorderBrush" Value="#50585f"/>
+        <Setter Property="Width" Value="160"/>
+        <Setter Property="Height" Value="160"/>
+    </Style>
+
+    <Style x:Key="LossMain" TargetType="WrapPanel">
+        <Setter Property="Background" Value="#b5cad8"/>
+    </Style>
+
+    <Style x:Key="FinalText" TargetType="TextBlock" BasedOn="{StaticResource AppText}">
+        <Setter Property="FontSize" Value="12"/>
+    </Style>
+
+    <Style x:Key="ButtonArray" TargetType="StackPanel">
+        <Setter Property="Margin" Value="0, 10, 0, 5"/>
+    </Style>
+    <Style x:Key="LossButtons" TargetType="Image" BasedOn="{StaticResource PixelatedImage}">
+        <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style x:Key="LossButtonsMarginated" TargetType="Image" BasedOn="{StaticResource LossButtons}">
+        <Setter Property="Margin" Value="0, 0, 10, 0"/>
+    </Style>
+
+    <Style x:Key="ModeText" TargetType="TextBlock" BasedOn="{StaticResource AppText}">
+        <Setter Property="FontSize" Value="38"/>
+        <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style x:Key="EasyMode" TargetType="TextBlock" BasedOn="{StaticResource ModeText}">
+        <Setter Property="Foreground" Value="#2f2f2f"/>
+    </Style>
+    <Style x:Key="MediumMode" TargetType="TextBlock" BasedOn="{StaticResource ModeText}">
+        <Setter Property="Foreground" Value="#B9B9B9"/>
+        <Setter Property="Margin" Value="0, 8"/>
+    </Style>
+    <Style x:Key="HardMode" TargetType="TextBlock" BasedOn="{StaticResource ModeText}">
+        <Setter Property="Foreground" Value="#720200"/>
     </Style>
 </ResourceDictionary>

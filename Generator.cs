@@ -13,7 +13,7 @@ using WpfAnimatedGif;
 
 namespace saper
 {
-    internal class Generator() : Core
+    internal class Generator : Core
     {
         
         private int[][] bombs = []; // for efficient proximity generation in Logic.cs
@@ -22,11 +22,16 @@ namespace saper
         static readonly private int[] biomeTileCount = [ // for generating random tile skins
             7,
         ];
+        private readonly double bombMultiplier; // for setting the difficulty
         private int pastDimensions, // for halting regeneration if the grid is of the same size after window resizing
                     emptyTiles = 0, // for recursive emptiness generation
-                    biome = 0;
+                    biome = 0; // for skin designation
         private readonly Random rnd = new(); // random number generation
 
+        public Generator(double bombMultiplier)
+        {
+            this.bombMultiplier = bombMultiplier;
+        }
         static private int GetDimensions()
         {
             return Math.Min((int)Math.Ceiling((UI.GameWindow.ActualWidth - 45) / 70), (int)Math.Ceiling((UI.GameWindow.ActualHeight - 30) / 70)); // rows and cols
@@ -54,7 +59,6 @@ namespace saper
         }
         private void RecursiveEmptySpaces(int[] coords, double chance, bool forced = false)
         {
-            Trace.WriteLine("0");
             if (emptyTiles > 0 || forced) // forced being the 8 surrounding tiles
             {
                 if (coords[0] != 0 &&
@@ -80,13 +84,6 @@ namespace saper
             int[] dimensions = [tileMap.GetLength(0), tileMap.GetLength(1)];
             Values = new int[dimensions[0] + 2, dimensions[1] + 2]; // 2s as padding
 
-            /*
-            // Clean slate
-            for (int i = 0; i < Values.GetLength(0); i++)
-                for (int j = 0; j < Values.GetLength(1); j++)
-                    Values[i, j] = -1;
-            */
-
             clickCoords = (int[])sender.Tag;
 
             int maxEmptyTiles = (int)(tileMap.Length * 0.075 - 9); // for estabilishing whether randomising would be possible (must be a *non-negative* real number)
@@ -95,7 +92,7 @@ namespace saper
             else
                 emptyTiles = (int)Math.Round((double)rnd.Next(maxEmptyTiles)); // base amount halved because of new bomb rules
 
-            int bombTiles = (int)Math.Round(tileMap.Length * 0.2);
+            int bombTiles = (int)Math.Round((double)(tileMap.Length * bombMultiplier));
             
             // designate empty spaces; 10 is a discovered empty space
             for (int i = clickCoords[0]; i < clickCoords[0] + 2; i++)

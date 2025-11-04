@@ -18,12 +18,14 @@ namespace saper
     {
         // locks!
         private bool loaded = false;
-        private readonly Generator Gen = new();
+        private readonly Generator Gen;
         private Tile[,] tileMap = { };
         private int[,] Tile = { };
-        public MainWindow()
+        
+        public MainWindow(double bombMultiplier)
         {
             InitializeComponent();
+            Gen = new(bombMultiplier);
         }
         private void GenerateTile(object s, EventArgs e)
         {
