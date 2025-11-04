@@ -14,7 +14,7 @@ namespace saper
          * Core dependencies go here...
          **/
         static protected readonly ResourceDictionary styles = new() { Source = new Uri("pack://application:,,,/styles.xaml") }; // The stylesheet
-        static protected MainWindow UI => Application.Current.MainWindow as MainWindow; // For accessing controls outside of MainWindow
+        static protected MainWindow UI => (MainWindow)Application.Current.MainWindow; // For accessing controls outside of MainWindow
         static protected readonly string[] biomes = [
             "Grass",
         ];

@@ -31,7 +31,7 @@ namespace saper
             InitializeComponent();
             easy.MouseLeftButtonUp += (s, e) => Finalize(0.2);
             medium.MouseLeftButtonUp += (s, e) => Finalize(0.35);
-            hard.MouseLeftButtonUp += (s, e) => Finalize(-1);
+            hard.MouseLeftButtonUp += (s, e) => Finalize(0.5);
         }
     }
 }

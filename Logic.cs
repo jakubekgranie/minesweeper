@@ -1,13 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Timers;
+﻿using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using WpfAnimatedGif;
@@ -58,9 +51,25 @@ namespace saper
             bmap.BeginInit();
             bmap.UriSource = new Uri($"{TileGraphicsPath}{uri}");
             bmap.EndInit();
-            ImageBehavior.SetRepeatBehavior(animatedTile, repeat == -1 ? RepeatBehavior.Forever : new(repeat));
+
+            ImageBehavior.SetRepeatBehavior(animatedTile, repeat == -1 ? RepeatBehavior.Forever : new(repeat)); // so it can repeat
             ImageBehavior.SetAnimatedSource(animatedTile, bmap);
             Panel.SetZIndex(animatedTile, 2);
+        }
+        private void CheckWin()
+        {
+            for (int i = 0; i < tileMap.GetLength(0); i++)
+                for (int j = 0; j < tileMap.GetLength(i); j++) {
+                    int tileValue = tileMap[i, j].GetValue();
+                    if (tileValue < 8 && tileValue > -1)
+                        return;
+                }
+
+            points += 5000;
+            UI.points.Text = "" + points;
+            Summary summary = new(points, UI.elapsed.Text, true);
+            summary.ShowDialog();
+            Application.Current.Shutdown();
         }
         private void UncoverCore(int[] coords)
         {
@@ -118,12 +127,13 @@ namespace saper
                 SetGifSource(gnome, "GnomeNuke.gif");
                 ImageBehavior.AddAnimationCompletedHandler(coreTile, (s, e) =>
                 {
-                    Loss lossWindow = new(points, UI.elapsed.Text);
-                    lossWindow.ShowDialog();
-                    if (lossWindow.retry)
+                    Summary summary = new(points, UI.elapsed.Text);
+                    summary.ShowDialog();
+                    if (summary.retry)
                         Process.Start(Environment.ProcessPath);
                     Application.Current.Shutdown();
                 });
+                CheckWin();
             }
 
             // check if the player has won
@@ -146,8 +156,7 @@ namespace saper
             if (++timeData[2] == 60)
             {
                 timeData[2] = 0;
-                timeData[1]++;
-                if (timeData[1] == 60)
+                if (++timeData[1] == 60)
                 {
                     timeData[1] = 0;
                     timeData[0]++;

@@ -1,19 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Automation.Text;
+﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using WpfAnimatedGif;
 
 namespace saper
 {
-    internal class Generator : Core
+    internal class Generator(double bombMultiplier) : Core
     {
         
         private int[][] bombs = []; // for efficient proximity generation in Logic.cs
@@ -22,16 +14,12 @@ namespace saper
         static readonly private int[] biomeTileCount = [ // for generating random tile skins
             7,
         ];
-        private readonly double bombMultiplier; // for setting the difficulty
+        private readonly double bombMultiplier = bombMultiplier; // for setting the difficulty
         private int pastDimensions, // for halting regeneration if the grid is of the same size after window resizing
                     emptyTiles = 0, // for recursive emptiness generation
                     biome = 0; // for skin designation
         private readonly Random rnd = new(); // random number generation
 
-        public Generator(double bombMultiplier)
-        {
-            this.bombMultiplier = bombMultiplier;
-        }
         static private int GetDimensions()
         {
             return Math.Min((int)Math.Ceiling((UI.GameWindow.ActualWidth - 45) / 70), (int)Math.Ceiling((UI.GameWindow.ActualHeight - 30) / 70)); // rows and cols

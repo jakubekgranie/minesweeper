@@ -26,7 +26,7 @@
                 <Border Style="{StaticResource GameGridInternalBorder}" Name="GameGridInternalBorder"/>
             </Grid>
             <Border Style="{StaticResource ScoreboardBorder}">
-                <StackPanel Orientation="Vertical">
+                <StackPanel Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Center">
                     <Image Source="logo.jpg" Style="{StaticResource Logo}"/>
                     <DockPanel>
                         <StackPanel Orientation="Vertical" Style="{StaticResource TextData}" DockPanel.Dock="Top">

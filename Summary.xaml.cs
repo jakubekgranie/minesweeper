@@ -18,10 +18,10 @@ namespace saper
     /// <summary>
     /// Interaction logic for Loss.xaml
     /// </summary>
-    public partial class Loss : Window
+    public partial class Summary : Window
     {
         public bool retry = false;
-        public Loss(int points, string time)
+        public Summary(int points, string time, bool won = false)
         {
             InitializeComponent();
             finalScore.Inlines.Clear();
@@ -35,6 +35,12 @@ namespace saper
                 Close();
             };
             exitButton.MouseLeftButtonUp += (s, e) => Close();
+
+            if (won)
+            {
+                summaryTitle.Inlines.Clear();
+                summaryTitle.Inlines.Add("won");
+            }
         }
     }
 }
