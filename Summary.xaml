@@ -5,22 +5,28 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:saper"
         mc:Ignorable="d"
-        Title="Loss"
+        Title="You lost!"
         MinWidth="480"
         SizeToContent="WidthAndHeight"
         ResizeMode="NoResize">
     <Window.Resources>
         <ResourceDictionary Source="/styles.xaml"/>
     </Window.Resources>
-    <Viewbox Stretch="Uniform" Width="480">
+    <Viewbox Style="{StaticResource LossViewbox}">
         <WrapPanel Style="{StaticResource LossMain}">
-            <StackPanel Orientation="Vertical" Margin="14, 0">
-                <TextBlock Style="{StaticResource MainText}">You <Span Name="summaryTitle">lost</Span>!</TextBlock>
-                <TextBlock Style="{StaticResource FinalText}">Score: <Span Name="finalScore">0</Span></TextBlock>
-                <TextBlock Style="{StaticResource FinalText}">Time: <Span Name="finalTime">0</Span></TextBlock>
-                <StackPanel Orientation="Horizontal" Style="{StaticResource ButtonArray}">
-                    <Image Source="/tiles/retry.png" Name="retryButton" Style="{StaticResource LossButtonsMarginated}"/>
-                    <Image Source="/tiles/exit.png" Name="exitButton" Style="{StaticResource LossButtons}"/>
+            <StackPanel Style="{StaticResource FinalTextArray}">
+                <TextBlock Style="{StaticResource MainText}" Name="title">
+                    You <Run Style="{StaticResource StatusText}" Name="statusText"/>!
+                </TextBlock>
+                <TextBlock Style="{StaticResource FinalText}">
+                    Score: <Run Style="{StaticResource FinalIntegerValue}" Name="finalScore"/>
+                </TextBlock>
+                <TextBlock Style="{StaticResource FinalText}">
+                    Time: <Run Style="{StaticResource FinalIntegerValue}" Name="finalTime"/>
+                </TextBlock>
+                <StackPanel Style="{StaticResource ButtonArray}">
+                    <Image Style="{StaticResource RetryButton}" Name="retryButton"/>
+                    <Image Style="{StaticResource ExitButton}" Name="exitButton"/>
                 </StackPanel>
             </StackPanel>
         </WrapPanel>

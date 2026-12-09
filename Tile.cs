@@ -11,17 +11,17 @@ namespace saper
         private readonly Image coreTile = coreTile,
                                animatedTile = animatedTile;
 
-        public Image GetCoreTile() { return coreTile; }
-        public Image GetAnimatedTile() { return animatedTile; }
-        public int[] GetCoordinates() { return coordinates; }
+        public Image GetCoreTile() => coreTile;
+        public Image GetAnimatedTile() => animatedTile;
+        public int[] GetCoordinates() => coordinates;
 
-        public int GetSkin() { return skin; }
-        public void SetSkin(int skin) { this.skin = skin; }
+        public int GetSkin() => skin;
+        public void SetSkin(int skin) => this.skin = skin;
 
-        public int GetValue() { return value; }
-        public void SetValue(int value) { this.value = value; }
+        public int GetValue() => value;
+        public void SetValue(int value) => this.value = value;
 
-        public bool IsFlagged() { return flagged; }
-        public void ToggleFlag() { flagged = !flagged; }
+        public bool IsFlagged() => flagged;
+        public void ToggleFlag() => flagged = !flagged;
     }
 }

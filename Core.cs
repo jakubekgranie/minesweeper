@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
+﻿using System.Windows;
 
 namespace saper
 {
@@ -13,9 +7,14 @@ namespace saper
         /**
          * Core dependencies go here...
          **/
-        static protected readonly ResourceDictionary styles = new() { Source = new Uri("pack://application:,,,/styles.xaml") }; // The stylesheet
-        static protected MainWindow UI => (MainWindow)Application.Current.MainWindow; // For accessing controls outside of MainWindow
-        static protected readonly string[] biomes = [
+        static protected readonly ResourceDictionary styles = new() // The stylesheet
+        {
+            Source = new Uri("pack://application:,,,/styles.xaml")
+        };
+        static protected MainWindow UI  // For accessing controls outside of MainWindow
+            => (MainWindow)Application.Current.MainWindow;
+        static protected readonly string[] biomes =
+        [
             "Grass",
         ];
         static protected string TileGraphicsPath = "pack://application:,,,/tiles/";

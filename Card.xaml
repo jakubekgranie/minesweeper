@@ -11,13 +11,13 @@
     <Window.Resources>
         <ResourceDictionary Source="/styles.xaml"/>
     </Window.Resources>
-    <Viewbox Stretch="Uniform" Width="600">
-        <StackPanel Width="600">
-            <Image Source="/tiles/card.png" Style="{StaticResource PixelatedImage}"/>
-            <StackPanel Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="40">
-                <TextBlock Style="{StaticResource EasyMode}" Name="easy">* Joe</TextBlock>
-                <TextBlock Style="{StaticResource MediumMode}" Name="medium">* Rufus</TextBlock>
-                <TextBlock Style="{StaticResource HardMode}" Name="hard">* Gandalf</TextBlock>
+    <Viewbox Style="{StaticResource CardViewbox}">
+        <StackPanel Style="{StaticResource CardMain}">
+            <Image Style="{StaticResource Card}"/>
+            <StackPanel Style="{StaticResource ModeArray}">
+                <TextBlock Style="{StaticResource EasyMode}" Name="easy"/>
+                <TextBlock Style="{StaticResource MediumMode}" Name="medium"/>
+                <TextBlock Style="{StaticResource HardMode}" Name="hard"/>
             </StackPanel>
         </StackPanel>
     </Viewbox>

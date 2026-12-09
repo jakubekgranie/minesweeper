@@ -7,7 +7,7 @@ namespace saper
 {
     internal class Generator(double bombMultiplier) : Core
     {
-        
+
         private int[][] bombs = []; // for efficient proximity generation in Logic.cs
         private int[,] Values = { }; // for recursive emptiness generation;
         private int[] clickCoords = []; // critical for revealing all the empty fields with the first click in Logic.cs' grid init preparations
@@ -20,22 +20,14 @@ namespace saper
                     biome = 0; // for skin designation
         private readonly Random rnd = new(); // random number generation
 
-        static private int GetDimensions()
-        {
-            return Math.Min((int)Math.Ceiling((UI.GameWindow.ActualWidth - 45) / 70), (int)Math.Ceiling((UI.GameWindow.ActualHeight - 30) / 70)); // rows and cols
-        }
-        public int[][] GetBombs()
-        {
-            return bombs;
-        }
-        public int[] GetClickCoords()
-        {
-            return clickCoords;
-        }
-        public bool AreDimensionsIdentical()
-        {
-            return pastDimensions == GetDimensions();
-        }
+        static private int GetDimensions() 
+            => Math.Min(
+                (int)Math.Ceiling(
+                    (UI.GameWindow.ActualWidth - 45) / 70),
+                    (int)Math.Ceiling((UI.GameWindow.ActualHeight - 30) / 70)); // rows and cols
+        public int[][] GetBombs() => bombs;
+        public int[] GetClickCoords() => clickCoords;
+        public bool AreDimensionsIdentical() => pastDimensions == GetDimensions();
 
         static private bool UncoveredTileCheck(int[,] Values, int[] coords)
         {
@@ -43,6 +35,7 @@ namespace saper
                 for (int j = coords[1] - 1; j < coords[1] + 2; j++)
                     if (Values[i, j] == 10)
                         return true;
+
             return false;
         }
         private void RecursiveEmptySpaces(int[] coords, double chance, bool forced = false)
@@ -62,7 +55,13 @@ namespace saper
                 else
                     return;
 
-                int[][] nextCoords = [[coords[0] - 1, coords[1]], [coords[0] + 1, coords[1]], [coords[0], coords[1] - 1], [coords[0], coords[1] + 1]]; // adjacent tiles
+                int[][] nextCoords = [ // adjacent tiles
+                    [coords[0] - 1, coords[1]],
+                    [coords[0] + 1, coords[1]],
+                    [coords[0], coords[1] - 1],
+                    [coords[0], coords[1] + 1]
+                ]; 
+
                 for (int i = 0; i < nextCoords.Length; i++)
                     RecursiveEmptySpaces(nextCoords[i], chance - 0.07);
             }
@@ -74,14 +73,14 @@ namespace saper
 
             clickCoords = (int[])sender.Tag;
 
-            int maxEmptyTiles = (int)(tileMap.Length * 0.075 - 9); // for estabilishing whether randomising would be possible (must be a *non-negative* real number)
+            int maxEmptyTiles = (int)((tileMap.Length * 0.075) - 9); // for estabilishing whether randomising would be possible (must be a *non-negative* real number)
             if (maxEmptyTiles < 0)
                 emptyTiles = 0;
             else
                 emptyTiles = (int)Math.Round((double)rnd.Next(maxEmptyTiles)); // base amount halved because of new bomb rules
 
             int bombTiles = (int)Math.Round((double)(tileMap.Length * bombMultiplier));
-            
+
             // designate empty spaces; 10 is a discovered empty space
             for (int i = clickCoords[0]; i < clickCoords[0] + 2; i++)
                 for (int j = clickCoords[1]; j < clickCoords[1] + 2; j++)
@@ -95,26 +94,30 @@ namespace saper
                         continue;
                     recursionCandidates.Add([i, j]);
                 }
+
             for (int i = 0; i < recursionCandidates.Count; i++)
             {
                 int currentCandidate = rnd.Next(recursionCandidates.Count);
+
                 RecursiveEmptySpaces(recursionCandidates[currentCandidate], 1, true);
                 recursionCandidates.RemoveAt(currentCandidate);
             }
-            
+
             // place bombs
             bombs = new int[bombTiles][];
-            for(int bombAmount = 0; bombAmount < bombTiles; bombAmount++)
+            for (int bombAmount = 0; bombAmount < bombTiles; bombAmount++)
             {
                 int[] coords;
+
                 do
                 {
                     coords = [rnd.Next(dimensions[0]) + 1, rnd.Next(dimensions[1]) + 1];
-                } while(
+                } while (
                     UncoveredTileCheck(Values, coords) || // has been marked for uncovering @ Logic.cs
                     Values[coords[0], coords[1]] == 10 ||  // is an empty discovered tile
                     Values[coords[0], coords[1]] == -9     // is a bomb
                 );
+
                 Values[coords[0], coords[1]] = -9;
                 bombs[bombAmount] = coords;
             }
@@ -124,6 +127,7 @@ namespace saper
                 for (int j = clickCoords[1]; j < clickCoords[1] + 2; j++)
                     if (Values[i, j] == 10)
                         Values[i, j] = 0;
+
             return Values;
         }
         public Tile[,] GenerateMap()
@@ -136,9 +140,10 @@ namespace saper
             // Setting up the grid
             int dimensions = GetDimensions();
             for (int i = 0; i < dimensions; i++)
+            {
                 gameGrid.RowDefinitions.Add(new() { Height = new(1, GridUnitType.Star) });
-            for (int i = 0; i < dimensions; i++)
                 gameGrid.ColumnDefinitions.Add(new() { Width = new(1, GridUnitType.Star) });
+            }
 
             // Filling the grid
             Random rnd = new();
@@ -151,6 +156,7 @@ namespace saper
                 for (int j = 1; j < dimensions + 1; j++)
                 {
                     int tileId;
+
                     do
                     {
                         tileId = rnd.Next(biomeTileCount[biome] - 1) + 1;
@@ -160,13 +166,16 @@ namespace saper
                         tileSkins[i, j - 1] == tileId ||
                         tileSkins[i, j + 1] == tileId
                     );
+
                     tileSkins[i, j] = tileId;
                     int[] coordinates = [i - 1, j - 1];
 
                     Grid imageContainer = new();
                     Image coreTile = new()
                     {
-                        Source = new BitmapImage(new Uri($"{TileGraphicsPath}{biomes[biome]}Tile{tileId}.jpg")),
+                        Source = new BitmapImage(
+                            new Uri(
+                                $"{TileGraphicsPath}{biomes[biome]}Tile{tileId}.jpg")),
                         Style = styles["Tile"] as Style,
                         Tag = coordinates, // tileMap coordinates
                     },
@@ -174,24 +183,29 @@ namespace saper
                     {
                         Style = styles["UnclickableTile"] as Style,
                     };
+
                     ImageBehavior.AddAnimationCompletedHandler(animationTile, (s, e) => Panel.SetZIndex(animationTile, 0)); // remove from view when animation is over
 
                     Panel.SetZIndex(coreTile, 1);
                     Panel.SetZIndex(animationTile, 0);
-                    imageContainer.Children.Add( coreTile );
-                    imageContainer.Children.Add( animationTile );
+                    _ = imageContainer.Children.Add(coreTile);
+                    _ = imageContainer.Children.Add(animationTile);
 
                     Grid.SetColumn(imageContainer, i - 1);
                     Grid.SetRow(imageContainer, j - 1);
-                    gameGrid.Children.Add(imageContainer);
+                    _ = gameGrid.Children.Add(imageContainer);
                     tileGrid[i - 1, j - 1] = new(coreTile, animationTile, coordinates, tileId);
                 }
 
             //Setting the background
-            UI.GameGridBackground.Source = new BitmapImage(new Uri($"{TileGraphicsPath}{biomes[biome]}TileBackground.png"));
-            UI.GameGridInternalBorder.Margin = new(Math.Min(7 * dimensions, 7 * dimensions));
+            UI.GameGridBackground.Source = new BitmapImage(
+                new Uri(
+                    $"{TileGraphicsPath}{biomes[biome]}TileBackground.png"));
+
+            UI.GameGridInternalBorder.Margin = new(7 * dimensions);
             UI.GameGridInternalBorder.Child = gameGrid;
             pastDimensions = dimensions;
+
             return tileGrid;
         }
     }

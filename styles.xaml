@@ -1,8 +1,5 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Style x:Key="GameGrid" TargetType="Grid">
-        
-    </Style>
     <Style x:Key="GameGridContainer" TargetType="Grid">
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="HorizontalAlignment" Value="Center"/>
@@ -32,6 +29,14 @@
         <Setter Property="Stretch" Value="Fill"/>
         <Setter Property="RenderOptions.BitmapScalingMode" Value="NearestNeighbor"/>
     </Style>
+    <Style x:Key="Card" TargetType="Image" BasedOn="{StaticResource PixelatedImage}">
+        <Setter Property="Source" Value="/tiles/card.png"/>
+    </Style>
+    <Style x:Key="Logo" TargetType="Image" BasedOn="{StaticResource PixelatedImage}">
+        <Setter Property="Source" Value="/logo.jpg"/>
+        <Setter Property="Stretch" Value="Uniform"/>
+        <Setter Property="Width" Value="250"/>
+    </Style>
     <Style x:Key="UnclickableTile" TargetType="Image" BasedOn="{StaticResource PixelatedImage}">
         <Setter Property="Width" Value="40"/>
         <Setter Property="Height" Value="40"/>
@@ -39,14 +44,21 @@
     <Style x:Key="Tile" TargetType="Image" BasedOn="{StaticResource UnclickableTile}">
         <Setter Property="Cursor" Value="Hand"/>
     </Style>
-    <Style x:Key="Logo" TargetType="Image" BasedOn="{StaticResource PixelatedImage}">
-        <Setter Property="Stretch" Value="Uniform"/>
-        <Setter Property="Width" Value="250"/>
-    </Style>
-    <Style x:Key="root" TargetType="Viewbox">
+    
+    <Style x:Key="RootViewbox" TargetType="Viewbox">
         <Setter Property="Stretch" Value="Uniform"/>
     </Style>
-    <Style x:Key="UI" TargetType="StackPanel">
+    <Style x:Key="CardViewbox" TargetType="Viewbox" BasedOn="{StaticResource RootViewbox}">
+        <Setter Property="Width" Value="600"/>
+    </Style>
+    <Style x:Key="LossViewbox" TargetType="Viewbox" BasedOn="{StaticResource RootViewbox}">
+        <Setter Property="Width" Value="480"/>
+    </Style>
+
+    <Style x:Key="Horizontal" TargetType="StackPanel">
+        <Setter Property="Orientation" Value="Horizontal"/>
+    </Style>
+    <Style x:Key="UI" TargetType="StackPanel" BasedOn="{StaticResource Horizontal}">
         <Setter Property="Margin" Value="55, 40"/>
     </Style>
     
@@ -56,27 +68,59 @@
         <Setter Property="Foreground" Value="#2f2f2f"/>
     </Style>
     <Style x:Key="AppTitle" TargetType="TextBlock" BasedOn="{StaticResource AppText}">
+        <Setter Property="Text" Value="Minesweeper"/>
         <Setter Property="FontSize" Value="32"/>
         <Setter Property="Margin" Value="0, 0, 0, 13"/>
     </Style>
+    
     <Style x:Key="MainText" TargetType="TextBlock" BasedOn="{StaticResource AppText}">
         <Setter Property="FontSize" Value="27"/>
         <Setter Property="Margin" Value="0, 7, 0, 0"/>
     </Style>
+    <Style x:Key="Elapsed" TargetType="TextBlock" BasedOn="{StaticResource MainText}">
+        <Setter Property="Text" Value="00:00:00"/>
+    </Style>
+    <Style x:Key="Counter" TargetType="TextBlock" BasedOn="{StaticResource MainText}">
+        <Setter Property="Text" Value="0"/>
+    </Style>
+
     <Style x:Key="AuxiliaryText" TargetType="TextBlock" BasedOn="{StaticResource AppText}">
         <Setter Property="FontSize" Value="18"/>
     </Style>
-    <Style x:Key="TextData" TargetType="StackPanel">
+    <Style x:Key="TimeFlavourText" TargetType="TextBlock" BasedOn="{StaticResource AuxiliaryText}">
+        <Setter Property="Text" Value="Czas"/>
+    </Style>
+    <Style x:Key="PointsFlavourText" TargetType="TextBlock" BasedOn="{StaticResource AuxiliaryText}">
+        <Setter Property="Text" Value="Punkty"/>
+    </Style>
+    <Style x:Key="FlagsFlavourText" TargetType="TextBlock" BasedOn="{StaticResource AuxiliaryText}">
+        <Setter Property="Text" Value="Flagi"/>
+    </Style>
+
+    <Style x:Key="Vertical" TargetType="StackPanel">
+        <Setter Property="Orientation" Value="Vertical"/>
+    </Style>
+    <Style x:Key="BottomDock" TargetType="StackPanel" BasedOn="{StaticResource Vertical}">
+        <Setter Property="DockPanel.Dock" Value="Bottom"/>
+    </Style>
+    <Style x:Key="TextData" TargetType="StackPanel" BasedOn="{StaticResource Vertical}">
         <Setter Property="Margin" Value="0, 15"/>
         <Setter Property="DockPanel.Dock" Value="Top"/>
     </Style>
-    <Style x:Key="SaveButtons" TargetType="Image" BasedOn="{StaticResource PixelatedImage}">
+    <Style x:Key="CardMain" TargetType="StackPanel" BasedOn="{StaticResource Vertical}">
+        <Setter Property="Width" Value="600"/>
+    </Style>
+
+    <Style x:Key="GameStateButton" TargetType="Image" BasedOn="{StaticResource PixelatedImage}">
         <Setter Property="Width" Value="156"/>
         <Setter Property="Height" Value="36"/>
     </Style>
-    <Style x:Key="SaveButtonMarginated" TargetType="Image" BasedOn="{StaticResource SaveButtons}">
+    <Style x:Key="LoadButton" TargetType="Image" BasedOn="{StaticResource GameStateButton}">
+        <Setter Property="Source" Value="/tiles/load.png"/>
+    </Style>
+    <Style x:Key="SaveButton" TargetType="Image" BasedOn="{StaticResource LoadButton}">
+        <Setter Property="Source" Value="/tiles/save.png"/>
         <Setter Property="Margin" Value="0, 0, 0, 8"/>
-        <Setter Property="Cursor" Value="Hand"/>
     </Style>
 
     <Style x:Key="ProfileBorder" TargetType="Border">
@@ -91,17 +135,25 @@
         <Setter Property="Background" Value="#b5cad8"/>
     </Style>
 
+    <Style x:Key="FinalTextArray" TargetType="StackPanel" BasedOn="{StaticResource Vertical}">
+        <Setter Property="Margin" Value="14, 0"/>
+    </Style>
+    
     <Style x:Key="FinalText" TargetType="TextBlock" BasedOn="{StaticResource AppText}">
         <Setter Property="FontSize" Value="12"/>
     </Style>
 
-    <Style x:Key="ButtonArray" TargetType="StackPanel">
+    <Style x:Key="ButtonArray" TargetType="StackPanel" BasedOn="{StaticResource Horizontal}">
         <Setter Property="Margin" Value="0, 10, 0, 5"/>
     </Style>
-    <Style x:Key="LossButtons" TargetType="Image" BasedOn="{StaticResource PixelatedImage}">
+    <Style x:Key="LossButton" TargetType="Image" BasedOn="{StaticResource PixelatedImage}">
         <Setter Property="Cursor" Value="Hand"/>
     </Style>
-    <Style x:Key="LossButtonsMarginated" TargetType="Image" BasedOn="{StaticResource LossButtons}">
+    <Style x:Key="ExitButton" TargetType="Image" BasedOn="{StaticResource LossButton}">
+        <Setter Property="Source" Value="/tiles/exit.png"/>
+    </Style>
+    <Style x:Key="RetryButton" TargetType="Image" BasedOn="{StaticResource LossButton}">
+        <Setter Property="Source" Value="/tiles/retry.png"/>
         <Setter Property="Margin" Value="0, 0, 10, 0"/>
     </Style>
 
@@ -110,13 +162,31 @@
         <Setter Property="Cursor" Value="Hand"/>
     </Style>
     <Style x:Key="EasyMode" TargetType="TextBlock" BasedOn="{StaticResource ModeText}">
+        <Setter Property="Text" Value="* Joe"/>
         <Setter Property="Foreground" Value="#2f2f2f"/>
     </Style>
     <Style x:Key="MediumMode" TargetType="TextBlock" BasedOn="{StaticResource ModeText}">
+        <Setter Property="Text" Value="* Rufus"/>
         <Setter Property="Foreground" Value="#B9B9B9"/>
         <Setter Property="Margin" Value="0, 8"/>
     </Style>
     <Style x:Key="HardMode" TargetType="TextBlock" BasedOn="{StaticResource ModeText}">
+        <Setter Property="Text" Value="* Gandalf"/>
         <Setter Property="Foreground" Value="#720200"/>
+    </Style>
+
+    <Style x:Key="ModeArray" TargetType="StackPanel" BasedOn="{StaticResource Vertical}">
+        <Setter Property="Orientation" Value="Vertical"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="Margin" Value="40"/>
+    </Style>
+
+    <Style x:Key="FinalIntegerValue" TargetType="Run">
+        <Setter Property="Text" Value="0"/>
+    </Style>
+
+    <Style x:Key="StatusText" TargetType="Run">
+        <Setter Property="Text" Value="lost"/>
     </Style>
 </ResourceDictionary>

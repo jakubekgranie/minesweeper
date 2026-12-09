@@ -17,36 +17,40 @@
         <ResourceDictionary Source="styles.xaml"/>
     </Window.Resources>
     <Window.Background>
-        <ImageBrush ImageSource="/tiles/BlueprintBackground.jpg" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+        <ImageBrush
+            ImageSource="/tiles/BlueprintBackground.jpg"
+            RenderOptions.BitmapScalingMode="NearestNeighbor"/>
     </Window.Background>
-    <Viewbox Style="{StaticResource root}">
-        <StackPanel Orientation="Horizontal" Style="{StaticResource UI}">
+    <Viewbox Style="{StaticResource RootViewbox}">
+        <StackPanel Style="{StaticResource UI}">
             <Grid Style="{StaticResource GameGridContainer}">
                 <Image Style="{StaticResource PixelatedImage}" Name="GameGridBackground"/>
                 <Border Style="{StaticResource GameGridInternalBorder}" Name="GameGridInternalBorder"/>
             </Grid>
             <Border Style="{StaticResource ScoreboardBorder}">
-                <StackPanel Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Center">
-                    <Image Source="logo.jpg" Style="{StaticResource Logo}"/>
+                <StackPanel Style="{StaticResource Vertical}">
+                    <Image Style="{StaticResource Logo}"/>
                     <DockPanel>
-                        <StackPanel Orientation="Vertical" Style="{StaticResource TextData}" DockPanel.Dock="Top">
-                            <TextBlock Style="{StaticResource AppTitle}">Minesweeper</TextBlock>
+                        <StackPanel Style="{StaticResource TextData}">
+                            <TextBlock Style="{StaticResource AppTitle}"/>
+                            <TextBlock Style="{StaticResource Elapsed}" Name="elapsed"/>
+                            <TextBlock Style="{StaticResource TimeFlavourText}"/>
 
-                            <TextBlock Style="{StaticResource MainText}" Name="elapsed">00:00:00</TextBlock>
-                            <TextBlock Style="{StaticResource AuxiliaryText}">Czas</TextBlock>
+                            <TextBlock Style="{StaticResource Counter}" Name="points"/>
+                            <TextBlock Style="{StaticResource PointsFlavourText}"/>
 
-                            <TextBlock Style="{StaticResource MainText}" Name="points">0</TextBlock>
-                            <TextBlock Style="{StaticResource AuxiliaryText}">Punkty</TextBlock>
-
-                            <TextBlock Style="{StaticResource MainText}" Name="flags">0</TextBlock>
-                            <TextBlock Style="{StaticResource AuxiliaryText}">Flagi</TextBlock>
+                            <TextBlock Style="{StaticResource Counter}" Name="flags"/>
+                            <TextBlock Style="{StaticResource FlagsFlavourText}"/>
                             <Border Style="{StaticResource ProfileBorder}">
-                                <Image gif:ImageBehavior.AnimatedSource="/tiles/GnomeDefault.gif" Name="gnome" Style="{StaticResource PixelatedImage}"/>
+                                <Image
+                                    gif:ImageBehavior.AnimatedSource="/tiles/GnomeDefault.gif"
+                                    Name="gnome"
+                                    Style="{StaticResource PixelatedImage}"/>
                             </Border>
                         </StackPanel>
-                        <StackPanel Orientation="Vertical" DockPanel.Dock="Bottom">
-                            <Image Source="/tiles/save.png" Name="Save" Style="{StaticResource SaveButtonMarginated}"/>
-                            <Image Source="/tiles/load.png" Name="Load" Style="{StaticResource SaveButtons}"/>
+                        <StackPanel Style="{StaticResource BottomDock}">
+                            <Image Style="{StaticResource SaveButton}" Name="Save"/>
+                            <Image Style="{StaticResource LoadButton}" Name="Load"/>
                         </StackPanel>
                     </DockPanel>
                 </StackPanel>
